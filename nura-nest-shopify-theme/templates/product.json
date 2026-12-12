@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product"
+    },
+    "related": {
+      "type": "you-may-also-like",
+      "settings": {
+        "eyebrow": "Complete Your Ritual",
+        "title": "You may also like",
+        "subtitle": "Gentle botanical companions handcrafted in our studio.",
+        "limit": 8
+      }
+    }
+  },
+  "order": ["main", "related"]
+}

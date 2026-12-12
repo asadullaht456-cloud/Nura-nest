@@ -1,0 +1,41 @@
+<div id="qv-veil" class="modal-veil" aria-hidden="true"></div>
+<div
+  id="quick-view-modal"
+  class="qv-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="qv-title"
+  aria-hidden="true"
+>
+  <button type="button" class="icon-close-btn qv-close" id="qv-close" aria-label="{{ 'general.close' | t }}">{{ 'general.close' | t }}</button>
+  <div class="qv-grid">
+    <div class="qv-media">
+      <img id="qv-img" src="{{ '1.jpeg' | asset_url }}" alt="">
+    </div>
+    <div class="qv-info">
+      <span class="eyebrow" id="qv-cat">Nura Nest Organics</span>
+      <h2 id="qv-title" class="qv-title"></h2>
+      <div id="qv-price" class="pdp-price"></div>
+      <p id="qv-desc" class="pdp-desc"></p>
+
+      <div id="qv-variant-wrap" class="pdp-form-group" hidden>
+        <label class="pdp-label" for="qv-variant">Select Option</label>
+        <select id="qv-variant" class="pdp-select"></select>
+      </div>
+
+      <div class="pdp-actions">
+        <div class="qty-stepper" aria-label="{{ 'products.quantity' | t }}">
+          <button type="button" id="qv-qty-minus" aria-label="Decrease quantity">−</button>
+          <span id="qv-qty-val">1</span>
+          <button type="button" id="qv-qty-plus" aria-label="Increase quantity">+</button>
+        </div>
+        <button type="button" class="card-atc-pill card-atc-pill--lg" id="qv-add-btn">
+          {{ 'products.add_to_cart' | t }}
+        </button>
+      </div>
+      <div style="margin-top:16px;">
+        <a id="qv-full-link" href="#" style="font-size:13px;color:var(--olive);text-decoration:underline;">View full product details →</a>
+      </div>
+    </div>
+  </div>
+</div>

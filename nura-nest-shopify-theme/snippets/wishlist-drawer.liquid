@@ -1,0 +1,11 @@
+<div id="wishlist-veil" class="drawer-veil" aria-hidden="true"></div>
+<aside id="wishlist-drawer" class="side-drawer" aria-label="Saved Wishlist" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="drawer-head">
+    <h2>Saved Rituals</h2>
+    <button type="button" class="icon-close-btn" id="wishlist-close" aria-label="{{ 'general.close' | t }}">{{ 'general.close' | t }}</button>
+  </div>
+  <div id="wishlist-items" style="flex:1;overflow-y:auto;padding:8px 0;"></div>
+  <div class="drawer-foot">
+    <a class="btn-pill btn-pill--outline" href="{{ routes.all_products_collection_url }}" style="width:100%;">Explore All Botanicals</a>
+  </div>
+</aside>

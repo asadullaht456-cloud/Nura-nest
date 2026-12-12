@@ -1,0 +1,74 @@
+<div class="page-hero">
+  <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+  <h1>{{ section.settings.heading }}</h1>
+  <p>{{ section.settings.intro }}</p>
+</div>
+
+<section class="wrap">
+  <div class="story-split">
+    <div class="story-media reveal">
+      {% if section.settings.image %}
+        {{ section.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '450,700,900', alt: section.settings.story_title }}
+      {% else %}
+        <img src="{{ '2.jpeg' | asset_url }}" alt="Handcrafted Nura Nest Organics soaps" loading="lazy">
+      {% endif %}
+    </div>
+    <div class="story-copy reveal">
+      <span class="eyebrow">Our Philosophy</span>
+      <h2 class="section-title">{{ section.settings.story_title }}</h2>
+      <p>{{ section.settings.story_body }}</p>
+      <a class="btn-pill" href="{{ routes.all_products_collection_url }}">Explore Botanicals</a>
+    </div>
+  </div>
+</section>
+
+{% if page.content != blank %}
+  <section class="wrap" style="padding-top:0;">
+    <div style="max-width:74ch;margin:auto;color:var(--mute);">
+      {{ page.content }}
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "About Page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "About Nura Nest Organics"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Page title",
+      "default": "Pure care, from first bath to everyday glow."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro paragraph",
+      "default": "We craft organic, cold-processed bath bars and botanical skincare designed to nurture newborn skin and restore daily radiance."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Story image"
+    },
+    {
+      "type": "text",
+      "id": "story_title",
+      "label": "Story heading",
+      "default": "Crafted slow, cured naturally."
+    },
+    {
+      "type": "textarea",
+      "id": "story_body",
+      "label": "Story copy",
+      "default": "Every Nura Nest bar begins with food-grade botanical oils, soothing calendula, raw honey, mineral sea clays, and activated bamboo charcoal. By avoiding synthetic detergents and curing each batch for four weeks, we preserve natural skin-loving glycerin in every bar."
+    }
+  ]
+}
+{% endschema %}

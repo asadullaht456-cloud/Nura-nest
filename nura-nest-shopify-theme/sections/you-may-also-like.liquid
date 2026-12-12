@@ -1,0 +1,82 @@
+<section class="wrap" data-recommendations-slider>
+  <div class="section-head reveal">
+    <div>
+      <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="section-title">{{ section.settings.title }}</h2>
+      {% if section.settings.subtitle != blank %}
+        <p class="section-subtitle">{{ section.settings.subtitle }}</p>
+      {% endif %}
+    </div>
+    <div class="slider-arrows" role="group" aria-label="Slider controls">
+      <button type="button" class="slider-arrow-btn" data-slider-prev aria-label="Previous products" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button type="button" class="slider-arrow-btn" data-slider-next aria-label="Next products">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="rec-slider-track" data-slider-track tabindex="0" aria-label="{{ section.settings.title | escape }}">
+    {% if recommendations.performed and recommendations.products_count > 0 %}
+      {% for rec in recommendations.products limit: section.settings.limit %}
+        <div class="rec-slider-item">
+          {% render 'product-card', product: rec %}
+        </div>
+      {% endfor %}
+    {% else %}
+      {% assign fallback_col = product.collections.first | default: collections.all %}
+      {% for p in fallback_col.products limit: section.settings.limit %}
+        {% unless p.id == product.id %}
+          <div class="rec-slider-item">
+            {% render 'product-card', product: p %}
+          </div>
+        {% endunless %}
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "You may also like",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Complete Your Ritual"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "You may also like"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Gentle botanical companions handcrafted in our studio."
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Maximum products",
+      "min": 4,
+      "max": 12,
+      "step": 2,
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "You may also like"
+    }
+  ]
+}
+{% endschema %}

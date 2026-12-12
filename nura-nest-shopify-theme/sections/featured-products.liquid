@@ -1,0 +1,120 @@
+<section class="wrap" id="shop">
+  <div class="section-head reveal">
+    <div>
+      {% if section.settings.eyebrow != blank %}
+        <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+      {% endif %}
+      <h2 class="section-title">{{ section.settings.title }}</h2>
+      {% if section.settings.subtitle != blank %}
+        <p class="section-subtitle">{{ section.settings.subtitle }}</p>
+      {% endif %}
+    </div>
+    {% if section.settings.collection != blank %}
+      <a class="btn-pill btn-pill--outline" href="{{ section.settings.collection.url }}">View Collection</a>
+    {% else %}
+      <a class="btn-pill btn-pill--outline" href="{{ routes.all_products_collection_url }}">View All</a>
+    {% endif %}
+  </div>
+
+  <div class="product-grid">
+    {% if section.settings.collection != blank and section.settings.collection.products.size > 0 %}
+      {% for product in section.settings.collection.products limit: section.settings.limit %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    {% elsif collections.all.products.size > 0 %}
+      {% for product in collections.all.products limit: section.settings.limit %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    {% else %}
+      {% comment %} Preview placeholder cards when store has no products yet {% endcomment %}
+      <article class="product-card reveal">
+        <div class="product-card__media">
+          <img src="{{ '1.jpeg' | asset_url }}" alt="Activated Charcoal Detox Bar" loading="lazy">
+          <span class="product-card__badge">Bestseller</span>
+        </div>
+        <div class="product-card__body">
+          <span class="product-card__cat">Detox Care</span>
+          <h3 class="product-card__title">Activated Charcoal Detox Bar</h3>
+          <div class="product-card__price">PKR 1,800</div>
+        </div>
+      </article>
+      <article class="product-card reveal">
+        <div class="product-card__media">
+          <img src="{{ '5.jpeg' | asset_url }}" alt="Golden Honey & Calendula Bar" loading="lazy">
+          <span class="product-card__badge">First Bath</span>
+        </div>
+        <div class="product-card__body">
+          <span class="product-card__cat">Gentle Nourish</span>
+          <h3 class="product-card__title">Golden Honey &amp; Calendula Bar</h3>
+          <div class="product-card__price">PKR 1,600</div>
+        </div>
+      </article>
+      <article class="product-card reveal">
+        <div class="product-card__media">
+          <img src="{{ '14.jpeg' | asset_url }}" alt="Ocean Clay & Sea Shell Duo" loading="lazy">
+        </div>
+        <div class="product-card__body">
+          <span class="product-card__cat">Mineral Bath</span>
+          <h3 class="product-card__title">Ocean Clay &amp; Sea Shell Duo</h3>
+          <div class="product-card__price">PKR 2,000</div>
+        </div>
+      </article>
+      <article class="product-card reveal">
+        <div class="product-card__media">
+          <img src="{{ '8.jpeg' | asset_url }}" alt="Signature Velvet Gift Pouch" loading="lazy">
+          <span class="product-card__badge">Gift Set</span>
+        </div>
+        <div class="product-card__body">
+          <span class="product-card__cat">Ritual Bundle</span>
+          <h3 class="product-card__title">Signature Velvet Gift Pouch</h3>
+          <div class="product-card__price">PKR 3,600</div>
+        </div>
+      </article>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Crafted in Small Batches"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Botanical Bestsellers"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Nourishing cold-processed soaps and bath rituals loved by every skin type."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Maximum products",
+      "min": 4,
+      "max": 12,
+      "step": 4,
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured products"
+    }
+  ]
+}
+{% endschema %}

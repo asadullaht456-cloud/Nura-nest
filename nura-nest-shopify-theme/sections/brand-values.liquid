@@ -1,0 +1,94 @@
+<section class="promise-band">
+  <div class="wrap">
+    {% if section.settings.heading != blank %}
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+          <h2 class="section-title">{{ section.settings.heading }}</h2>
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="promise-grid">
+      {% for block in section.blocks %}
+        <div class="promise-item reveal" {{ block.shopify_attributes }}>
+          <div class="promise-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand values",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The Nura Nest Promise"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Gentle on first bath, radiant every day."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value pillar",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "100% Pure Botanicals"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Cold-pressed oils, raw honey, mineral clays, and activated charcoal with zero parabens or sulfates."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand values",
+      "blocks": [
+        {
+          "type": "value",
+          "settings": {
+            "title": "First-Bath Gentle",
+            "text": "Formulated for delicate newborn skin and reactive adult complexions without harsh foaming agents."
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Cold-Processed Purity",
+            "text": "Slow-cured in small batches to lock in natural glycerin, vitamins, and velvety botanical moisture."
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "30-Day Glow Guarantee",
+            "text": "Experience our bars for a full month. If your skin does not love it, returns are effortless."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

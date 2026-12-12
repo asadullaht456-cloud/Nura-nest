@@ -1,0 +1,128 @@
+<section class="wrap">
+  <div class="pdp-grid">
+    <div class="pdp-gallery reveal">
+      <div class="pdp-main-img">
+        {% if product.featured_image %}
+          {{ product.featured_image | image_url: width: 1000 | image_tag: id: 'pdp-main-img', widths: '500,750,1000', alt: product.title }}
+        {% else %}
+          <img id="pdp-main-img" src="{{ '1.jpeg' | asset_url }}" alt="{{ product.title | escape }}">
+        {% endif %}
+      </div>
+      {% if product.images.size > 1 %}
+        <div class="pdp-thumbs">
+          {% for img in product.images limit: 4 %}
+            <button
+              type="button"
+              class="pdp-thumb {% if forloop.first %}active{% endif %}"
+              data-src="{{ img | image_url: width: 1000 }}"
+              aria-label="View image {{ forloop.index }}"
+            >
+              {{ img | image_url: width: 240 | image_tag: loading: 'lazy', alt: product.title }}
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="reveal">
+      <span class="eyebrow">{{ product.type | default: 'Nura Nest Botanical Bar' }}</span>
+      <h1 class="pdp-title">{{ product.title }}</h1>
+      <div class="pdp-price" id="pdp-price">{{ product.price | money }}</div>
+      <div class="pdp-desc">{{ product.description }}</div>
+
+      {% if product.variants.size > 1 %}
+        <div class="pdp-form-group">
+          <label class="pdp-label" for="variant">Select Option</label>
+          <select id="variant" class="pdp-select">
+            {% for v in product.variants %}
+              <option
+                value="{{ v.id }}"
+                data-price="{{ v.price }}"
+                data-image="{% if v.featured_image %}{{ v.featured_image | image_url: width: 1000 }}{% endif %}"
+                {% if v == product.selected_or_first_available_variant %}selected{% endif %}
+                {% unless v.available %}disabled{% endunless %}
+              >
+                {{ v.title }} – {{ v.price | money }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+      {% endif %}
+
+      <div class="pdp-actions">
+        <div class="qty-stepper" aria-label="{{ 'products.quantity' | t }}">
+          <button type="button" id="pdp-qty-minus" aria-label="Decrease quantity">−</button>
+          <input type="number" id="pdp-qty" value="1" min="1" aria-label="{{ 'products.quantity' | t }}">
+          <button type="button" id="pdp-qty-plus" aria-label="Increase quantity">+</button>
+        </div>
+
+        <button
+          type="button"
+          class="btn-pill"
+          id="pdp-add"
+          data-add="{{ product.selected_or_first_available_variant.id }}"
+          {% unless product.available %}disabled{% endunless %}
+        >
+          {% if product.available %}{{ 'products.add_to_bag' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}
+        </button>
+
+        <button
+          type="button"
+          class="icon-close-btn"
+          data-wishlist-toggle
+          data-product-id="{{ product.id }}"
+          data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+          data-product-title="{{ product.title | escape }}"
+          data-product-price="{{ product.price | money }}"
+          data-product-image="{% if product.featured_image %}{{ product.featured_image | image_url: width: 300 }}{% else %}{{ '1.jpeg' | asset_url }}{% endif %}"
+          data-product-url="{{ product.url }}"
+          aria-label="Save to wishlist"
+          aria-pressed="false"
+        >
+          ♡ Save
+        </button>
+      </div>
+
+      <div class="pdp-accordions">
+        <details open>
+          <summary>{{ 'products.ingredients' | t }}</summary>
+          <p>{{ section.settings.ingredients_text }}</p>
+        </details>
+        <details>
+          <summary>{{ 'products.how_to_use' | t }}</summary>
+          <p>{{ section.settings.how_to_use_text }}</p>
+        </details>
+        <details>
+          <summary>{{ 'products.care_promise' | t }}</summary>
+          <p>{{ section.settings.care_promise_text }}</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "ingredients_text",
+      "label": "Ingredients fallback",
+      "default": "Extra-virgin olive oil, organic coconut oil, raw botanical honey, shea butter, and pure mineral clays. Free from parabens, SLS, and synthetic dyes."
+    },
+    {
+      "type": "textarea",
+      "id": "how_to_use_text",
+      "label": "How to use fallback",
+      "default": "Work into a creamy lather between damp hands or with a soft natural cloth. Gently massage onto skin and rinse with warm water. Keep bar on a draining dish between uses."
+    },
+    {
+      "type": "textarea",
+      "id": "care_promise_text",
+      "label": "Care promise",
+      "default": "Dermatologist-tested, cruelty-free, and safe for delicate newborn first baths through everyday adult glow."
+    }
+  ]
+}
+{% endschema %}

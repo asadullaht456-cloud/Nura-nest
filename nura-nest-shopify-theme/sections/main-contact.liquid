@@ -1,0 +1,125 @@
+{%- assign store_email = settings.contact_email -%}
+{%- assign wa_number = settings.whatsapp_number | replace: '+', '' | replace: ' ', '' | replace: '-', '' -%}
+{%- assign wa_greeting = settings.whatsapp_greeting | url_encode -%}
+
+<div class="page-hero">
+  <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+  <h1>{{ section.settings.heading }}</h1>
+  <p>{{ section.settings.intro }}</p>
+</div>
+
+<section class="wrap">
+  <div class="contact-grid">
+    <div class="contact-card reveal">
+      <span class="eyebrow">Get in Touch</span>
+      <h2 class="section-title" style="font-size:28px;">We love hearing from our Nest.</h2>
+      <p style="color:var(--mute);margin-top:8px;">Questions about sensitive skin, baby bath routines, or wholesale gifting? Send us a note anytime.</p>
+      <ul class="contact-info-list">
+        <li>
+          <strong>Email Care Team</strong>
+          <span><a href="mailto:{{ store_email }}" style="text-decoration:underline;">{{ store_email }}</a></span>
+        </li>
+        <li>
+          <strong>WhatsApp &amp; Studio Line</strong>
+          <span>
+            +{{ wa_number }} ·
+            <a
+              href="https://wa.me/{{ wa_number }}?text={{ wa_greeting }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="color:var(--olive);font-weight:500;text-decoration:underline;"
+            >
+              {{ 'contact.chat_with_us' | t }}
+            </a>
+          </span>
+        </li>
+        <li>
+          <strong>Studio Hours</strong>
+          <span>{{ section.settings.hours }}</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="contact-form-card reveal">
+      {% form 'contact', id: 'ShopifyContactForm' %}
+        {% if form.posted_successfully? %}
+          <div class="form-notice show" role="status">
+            {{ 'contact.success' | t }}
+          </div>
+        {% endif %}
+        {% if form.errors %}
+          <div class="form-notice form-notice--error show" role="alert">
+            {{ form.errors | default_errors }}
+          </div>
+        {% endif %}
+
+        <div class="form-field">
+          <label for="ContactName">{{ 'contact.name' | t }} *</label>
+          <input id="ContactName" type="text" name="contact[name]" required autocomplete="name">
+          <span class="field-error" id="err-ContactName" role="alert"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="ContactPhone">{{ 'contact.phone' | t }} *</label>
+          <input id="ContactPhone" type="tel" name="contact[phone]" required autocomplete="tel">
+          <span class="field-error" id="err-ContactPhone" role="alert"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="ContactEmail">{{ 'contact.email' | t }} *</label>
+          <input id="ContactEmail" type="email" name="contact[email]" required autocomplete="email">
+          <span class="field-error" id="err-ContactEmail" role="alert"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="ContactSubject">{{ 'contact.subject' | t }} *</label>
+          <input id="ContactSubject" type="text" name="contact[subject]" required>
+          <span class="field-error" id="err-ContactSubject" role="alert"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="ContactMessage">{{ 'contact.message' | t }} *</label>
+          <textarea id="ContactMessage" name="contact[body]" required></textarea>
+          <span class="field-error" id="err-ContactMessage" role="alert"></span>
+        </div>
+
+        <div class="contact-btn-row">
+          <button type="button" class="btn-pill" id="contact-send-wa">{{ 'contact.send_whatsapp' | t }}</button>
+          <button type="submit" class="btn-pill btn-pill--outline">{{ 'contact.send_email' | t }}</button>
+        </div>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact Page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Contact Nura Nest Organics"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Pure care, tailored to your skin."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Reach out for personalized product advice, gift pouch orders, or batch ingredient questions."
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Studio hours",
+      "default": "Monday – Saturday, 9:00 AM – 6:00 PM"
+    }
+  ]
+}
+{% endschema %}

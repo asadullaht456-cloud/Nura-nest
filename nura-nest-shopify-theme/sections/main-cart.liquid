@@ -1,0 +1,76 @@
+<div class="cart-page-wrap">
+  <span class="eyebrow">Nura Nest Organics</span>
+  <h1 class="section-title" style="margin-bottom:28px;">{{ 'cart.title' | t }}</h1>
+
+  {% if cart.item_count == 0 %}
+    <div style="background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:48px 24px;text-align:center;">
+      <p style="color:var(--mute);margin-bottom:22px;">{{ 'cart.empty' | t }}</p>
+      <a class="btn-pill" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue_shopping' | t }}</a>
+    </div>
+  {% else %}
+    <form action="{{ routes.cart_url }}" method="post">
+      {% for item in cart.items %}
+        <div class="cart-table-row">
+          {% if item.image %}
+            <img class="cart-thumb" src="{{ item.image | image_url: width: 200 }}" alt="{{ item.product.title | escape }}">
+          {% else %}
+            <img class="cart-thumb" src="{{ '1.jpeg' | asset_url }}" alt="{{ item.product.title | escape }}">
+          {% endif %}
+          <div>
+            <a href="{{ item.url }}" style="font-family:var(--serif);font-size:17px;">{{ item.product.title }}</a>
+            {% unless item.variant.title contains 'Default' %}
+              <div style="font-size:13px;color:var(--mute);">{{ item.variant.title }}</div>
+            {% endunless %}
+            <div style="font-size:14px;color:var(--olive);margin-top:4px;">{{ item.final_price | money }}</div>
+          </div>
+          <div>
+            <label for="updates_{{ item.key }}" class="skip-link">Quantity</label>
+            <input
+              id="updates_{{ item.key }}"
+              type="number"
+              name="updates[]"
+              value="{{ item.quantity }}"
+              min="0"
+              style="width:70px;min-height:44px;text-align:center;border:1px solid var(--line);border-radius:10px;background:var(--surface);"
+            >
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:600;margin-bottom:6px;">{{ item.final_line_price | money }}</div>
+            <a href="{{ item.url_to_remove }}" style="font-size:13px;color:var(--mute);text-decoration:underline;">{{ 'cart.remove' | t }}</a>
+          </div>
+        </div>
+      {% endfor %}
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:28px;">
+        <div style="flex:1;min-width:260px;">
+          <label for="CartNote" class="pdp-label">{{ 'cart.note_label' | t }}</label>
+          <textarea id="CartNote" name="note" style="width:100%;min-height:84px;border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px;background:var(--surface);">{{ cart.note }}</textarea>
+        </div>
+        <div style="min-width:280px;text-align:right;">
+          <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:600;margin-bottom:16px;">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;">
+            <button class="btn-pill btn-pill--outline" name="update" type="submit">Update Bag</button>
+            <button
+              type="button"
+              class="btn-pill"
+              id="cart-page-wa-checkout"
+              data-open-wa-checkout
+              {% if cart.item_count == 0 %}disabled aria-disabled="true"{% endif %}
+            >
+              {{ 'cart.checkout' | t }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Cart"
+}
+{% endschema %}

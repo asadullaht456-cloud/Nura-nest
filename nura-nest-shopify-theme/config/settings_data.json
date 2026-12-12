@@ -1,0 +1,16 @@
+{
+  "current": {
+    "color_olive": "#4a5d2e",
+    "color_gold": "#d4b46a",
+    "color_cream": "#f6f1e6",
+    "color_ink": "#222918",
+    "enable_cart_drawer": true,
+    "free_shipping_threshold": 5000,
+    "shipping_flat_rate": 250,
+    "show_cart_note": true,
+    "brand_tagline": "Pure care, from first bath to everyday glow.",
+    "contact_email": "windowpc60@gmail.com",
+    "whatsapp_number": "923177938074",
+    "whatsapp_greeting": "Hello Nura Nest Organics! I would like to ask about your botanical skincare."
+  }
+}

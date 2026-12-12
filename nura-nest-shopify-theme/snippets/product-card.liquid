@@ -1,0 +1,145 @@
+{%- assign first_variant = product.selected_or_first_available_variant -%}
+{%- assign has_discount = false -%}
+{%- assign discount_pct = 0 -%}
+{%- if product.compare_at_price > product.price -%}
+  {%- assign has_discount = true -%}
+  {%- assign discount_diff = product.compare_at_price | minus: product.price -%}
+  {%- assign discount_pct = discount_diff | times: 100 | divided_by: product.compare_at_price -%}
+{%- endif -%}
+
+<article
+  class="product-card reveal"
+  data-product-handle="{{ product.handle }}"
+  data-product-id="{{ product.id }}"
+>
+  <div class="product-card__media">
+    <a href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+      {% if product.featured_image %}
+        {{ product.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '320,480,700', alt: product.title }}
+      {% else %}
+        <img src="{{ '1.jpeg' | asset_url }}" alt="{{ product.title | escape }}" width="600" height="600" loading="lazy">
+      {% endif %}
+    </a>
+
+    <div class="product-card__top-left">
+      <button
+        type="button"
+        class="card-icon-btn compare-btn"
+        data-compare-toggle="{{ product.id }}"
+        data-product-title="{{ product.title | escape }}"
+        aria-label="{{ 'products.compare' | t }} {{ product.title | escape }}"
+        aria-pressed="false"
+        title="{{ 'products.compare' | t }}"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="16 3 21 3 21 8"></polyline>
+          <line x1="4" y1="20" x2="21" y2="3"></line>
+          <polyline points="21 16 21 21 16 21"></polyline>
+          <line x1="15" y1="15" x2="21" y2="21"></line>
+          <line x1="4" y1="4" x2="9" y2="9"></line>
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="card-icon-btn wishlist-heart"
+        data-wishlist-toggle
+        data-product-id="{{ product.id }}"
+        data-variant-id="{{ first_variant.id }}"
+        data-product-title="{{ product.title | escape }}"
+        data-product-price="{{ product.price | money }}"
+        data-product-image="{% if product.featured_image %}{{ product.featured_image | image_url: width: 300 }}{% else %}{{ '1.jpeg' | asset_url }}{% endif %}"
+        data-product-url="{{ product.url }}"
+        aria-label="Save {{ product.title | escape }} to wishlist"
+        aria-pressed="false"
+        title="Save to wishlist"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+      </button>
+    </div>
+
+    {% if has_discount %}
+      <span class="product-card__badge product-card__badge--gold">Save {{ discount_pct }}%</span>
+    {% elsif product.tags contains 'bestseller' or product.tags contains 'Bestseller' %}
+      <span class="product-card__badge product-card__badge--gold">Bestseller</span>
+    {% endif %}
+
+    <div class="product-card__actions-bar">
+      <button
+        type="button"
+        class="card-qv-btn"
+        data-quick-view="{{ product.handle }}"
+        aria-label="{{ 'products.quick_view' | t }} {{ product.title | escape }}"
+        title="{{ 'products.quick_view' | t }}"
+      >
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+      </button>
+
+      {% if product.available %}
+        <div class="card-qty-wrap">
+          <div class="card-qty-stepper" aria-label="{{ 'products.quantity' | t }}">
+            <button type="button" data-card-qty="-1" aria-label="Decrease quantity">−</button>
+            <span data-card-qty-val>1</span>
+            <button type="button" data-card-qty="1" aria-label="Increase quantity">+</button>
+          </div>
+          <button
+            type="button"
+            class="card-atc-pill"
+            data-add="{{ first_variant.id }}"
+            data-card-add
+          >
+            {{ 'products.add_to_cart' | t }}
+          </button>
+        </div>
+      {% else %}
+        <button type="button" class="card-atc-pill" disabled>{{ 'products.sold_out' | t }}</button>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="product-card__body">
+    {% if product.type != blank %}
+      <span class="product-card__cat">{{ product.type }}</span>
+    {% endif %}
+    <h3 class="product-card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    <div class="product-card__price">
+      {% if product.price_varies %}
+        <span>{{ product.price_min | money }} – {{ product.price_max | money }}</span>
+      {% else %}
+        <span>{{ product.price | money }}</span>
+      {% endif %}
+      {% if has_discount %}
+        <s class="product-card__compare">{{ product.compare_at_price | money }}</s>
+      {% endif %}
+    </div>
+    {% if product.description != blank %}
+      <p class="product-card__excerpt">{{ product.description | strip_html | truncatewords: 20 }}</p>
+    {% endif %}
+  </div>
+
+  <div class="product-card__list-actions">
+    <button
+      type="button"
+      class="btn-pill btn-pill--outline"
+      data-quick-view="{{ product.handle }}"
+    >
+      {{ 'products.quick_view' | t }}
+    </button>
+    {% if product.available %}
+      <button
+        type="button"
+        class="card-atc-pill"
+        data-add="{{ first_variant.id }}"
+      >
+        {{ 'products.quick_add' | t }}
+      </button>
+    {% else %}
+      <button type="button" class="card-atc-pill" disabled>{{ 'products.sold_out' | t }}</button>
+    {% endif %}
+  </div>
+</article>

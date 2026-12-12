@@ -1,0 +1,111 @@
+<div id="filter-veil" class="drawer-veil" aria-hidden="true"></div>
+<aside
+  id="filter-drawer"
+  class="side-drawer side-drawer--left"
+  aria-label="{{ 'collections.filter' | t }}"
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+>
+  <div class="drawer-head">
+    <div>
+      <h2 style="margin:0;">{{ 'collections.filter' | t }}</h2>
+      <span id="filter-results-count" class="drawer-subcount">
+        {{ collection.products_count | default: 0 }} products
+      </span>
+    </div>
+    <button type="button" class="icon-close-btn" id="filter-close" aria-label="{{ 'general.close' | t }}">{{ 'general.close' | t }}</button>
+  </div>
+
+  <form id="CollectionFiltersForm" class="filter-drawer-body" data-collection-url="{{ collection.url }}">
+    {% if collection.filters.size > 0 %}
+      {% for filter in collection.filters %}
+        <div class="filter-group">
+          <h3 class="filter-group__title">{{ filter.label }}</h3>
+          {% case filter.type %}
+            {% when 'list' or 'boolean' %}
+              <ul class="filter-check-list">
+                {% for value in filter.values %}
+                  <li>
+                    <label class="filter-check-label {% if value.count == 0 and value.active == false %}is-disabled{% endif %}">
+                      <input
+                        type="checkbox"
+                        name="{{ value.param_name }}"
+                        value="{{ value.value }}"
+                        {% if value.active %}checked{% endif %}
+                        {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                      >
+                      <span>{{ value.label }}</span>
+                      <span class="filter-count">({{ value.count }})</span>
+                    </label>
+                  </li>
+                {% endfor %}
+              </ul>
+
+            {% when 'price_range' %}
+              {%- assign max_val = filter.range_max | money_without_currency | replace: ',', '' | ceil -%}
+              {%- assign min_cur = filter.min_value.value | default: 0 | money_without_currency | replace: ',', '' | floor -%}
+              {%- assign max_cur = filter.max_value.value | default: filter.range_max | money_without_currency | replace: ',', '' | ceil -%}
+              <div class="price-range-widget" data-price-widget data-range-max="{{ max_val }}">
+                <div class="dual-range">
+                  <div class="dual-range__track"><div class="dual-range__fill" data-range-fill></div></div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="{{ max_val }}"
+                    value="{{ min_cur }}"
+                    data-range-min
+                    aria-label="Minimum price slider"
+                  >
+                  <input
+                    type="range"
+                    min="0"
+                    max="{{ max_val }}"
+                    value="{{ max_cur }}"
+                    data-range-max-input
+                    aria-label="Maximum price slider"
+                  >
+                </div>
+                <div class="price-inputs-row">
+                  <div class="price-input-box">
+                    <label for="Filter-Price-GTE">Min</label>
+                    <input
+                      id="Filter-Price-GTE"
+                      type="number"
+                      name="{{ filter.min_value.param_name }}"
+                      min="0"
+                      max="{{ max_val }}"
+                      value="{{ min_cur }}"
+                      data-num-min
+                    >
+                  </div>
+                  <span class="price-dash">–</span>
+                  <div class="price-input-box">
+                    <label for="Filter-Price-LTE">Max</label>
+                    <input
+                      id="Filter-Price-LTE"
+                      type="number"
+                      name="{{ filter.max_value.param_name }}"
+                      min="0"
+                      max="{{ max_val }}"
+                      value="{{ max_cur }}"
+                      data-num-max
+                    >
+                  </div>
+                </div>
+              </div>
+          {% endcase %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p style="color:var(--mute);font-size:14px;">Configure Shopify Search &amp; Discovery filters to enable category, availability, and price filtering on this collection.</p>
+    {% endif %}
+  </form>
+
+  <div class="drawer-foot">
+    <div class="filter-drawer-actions">
+      <a href="{{ collection.url }}" class="btn-pill btn-pill--outline" id="filter-clear-all">{{ 'collections.clear_all' | t }}</a>
+      <button type="button" class="btn-pill" id="filter-apply-close">View Results</button>
+    </div>
+  </div>
+</aside>

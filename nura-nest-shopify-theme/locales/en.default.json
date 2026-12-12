@@ -1,0 +1,58 @@
+{
+  "general": {
+    "search": "Search",
+    "search_our_site": "Search our site",
+    "home": "Home",
+    "shop": "Shop",
+    "about": "About",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "skip_to_content": "Skip to content",
+    "back_to_top": "Back to top"
+  },
+  "products": {
+    "add_to_bag": "Add to bag",
+    "add_to_cart": "Add to cart",
+    "quick_add": "Quick add",
+    "quick_view": "Quick view",
+    "compare": "Compare",
+    "sold_out": "Sold out",
+    "quantity": "Quantity",
+    "ingredients": "Key Botanical Ingredients",
+    "how_to_use": "Ritual & How to Use",
+    "care_promise": "Gentle Care Promise",
+    "you_may_also_like": "You may also like"
+  },
+  "collections": {
+    "all": "All Products",
+    "empty": "No skincare products found matching your selection.",
+    "sort_by": "Sort by",
+    "filter": "Filter",
+    "clear_all": "Clear all",
+    "view_as": "View layout"
+  },
+  "cart": {
+    "title": "Your Bag",
+    "empty": "Your organic care bag is currently empty.",
+    "continue_shopping": "Explore Skincare",
+    "subtotal": "Subtotal",
+    "checkout": "Order on WhatsApp",
+    "view_bag": "View Full Bag",
+    "remove": "Remove",
+    "note_label": "Gift note or delivery instructions",
+    "free_shipping_unlocked": "You unlocked complimentary botanical shipping!",
+    "free_shipping_remaining": "Add {{ amount }} more for complimentary shipping"
+  },
+  "contact": {
+    "name": "Your Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "subject": "Subject",
+    "message": "How can we help your skin ritual?",
+    "send_whatsapp": "Send on WhatsApp",
+    "send_email": "Send by Email",
+    "chat_with_us": "Chat with us",
+    "success": "Thank you for reaching out to Nura Nest Organics. Our care team will reply within 24 hours."
+  }
+}

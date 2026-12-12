@@ -1,0 +1,107 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Nura Nest Organics",
+    "theme_version": "1.0.0",
+    "theme_author": "Nura Nest Organics",
+    "theme_documentation_url": "https://help.shopify.com",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Brand Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_olive",
+        "label": "Olive green (Primary)",
+        "default": "#4a5d2e"
+      },
+      {
+        "type": "color",
+        "id": "color_gold",
+        "label": "Soft gold (Accent)",
+        "default": "#d4b46a"
+      },
+      {
+        "type": "color",
+        "id": "color_cream",
+        "label": "Cream (Background)",
+        "default": "#f6f1e6"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Deep ink (Text)",
+        "default": "#222918"
+      }
+    ]
+  },
+  {
+    "name": "Cart & Shipping",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_cart_drawer",
+        "label": "Enable slide-out AJAX cart drawer",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold (PKR / whole currency units)",
+        "default": 5000
+      },
+      {
+        "type": "number",
+        "id": "shipping_flat_rate",
+        "label": "Standard shipping rate below threshold (PKR / whole currency units)",
+        "default": 250
+      },
+      {
+        "type": "checkbox",
+        "id": "show_cart_note",
+        "label": "Show order note in cart drawer",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Social & Contact",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brand_tagline",
+        "label": "Brand tagline",
+        "default": "Pure care, from first bath to everyday glow."
+      },
+      {
+        "type": "text",
+        "id": "contact_email",
+        "label": "Store email",
+        "default": "windowpc60@gmail.com"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "WhatsApp number (digits only, with country code)",
+        "default": "923177938074"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_greeting",
+        "label": "Default WhatsApp chat greeting",
+        "default": "Hello Nura Nest Organics! I would like to ask about your botanical skincare."
+      },
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook URL"
+      }
+    ]
+  }
+]

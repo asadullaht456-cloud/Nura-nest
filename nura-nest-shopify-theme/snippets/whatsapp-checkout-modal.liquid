@@ -1,0 +1,57 @@
+<div id="wa-checkout-veil" class="modal-veil" aria-hidden="true"></div>
+<div
+  id="wa-checkout-modal"
+  class="qv-modal wa-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="wa-checkout-title"
+  aria-hidden="true"
+>
+  <button type="button" class="icon-close-btn qv-close" id="wa-checkout-close" aria-label="{{ 'general.close' | t }}">{{ 'general.close' | t }}</button>
+  <span class="eyebrow">WhatsApp Express Order</span>
+  <h2 id="wa-checkout-title" class="qv-title" style="margin-bottom:6px;">Order on WhatsApp</h2>
+  <p style="font-size:14px;color:var(--mute);margin-bottom:18px;">Enter your delivery details below to send your order directly to our care team on WhatsApp.</p>
+
+  <div id="wa-order-confirmation" class="form-notice" role="status" hidden>
+    <strong>Thank you, your order was sent!</strong>
+    <p id="wa-order-ref-note" style="margin-top:4px;font-size:13px;"></p>
+  </div>
+
+  <form id="wa-checkout-form" novalidate>
+    <div class="wa-form-grid">
+      <div class="form-field">
+        <label for="wa-name">Full Name *</label>
+        <input id="wa-name" name="fullName" type="text" required autocomplete="name">
+        <span class="field-error" id="err-wa-name" role="alert"></span>
+      </div>
+      <div class="form-field">
+        <label for="wa-phone">Phone Number *</label>
+        <input id="wa-phone" name="phone" type="tel" required autocomplete="tel" placeholder="e.g. 03001234567">
+        <span class="field-error" id="err-wa-phone" role="alert"></span>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="wa-city">City *</label>
+      <input id="wa-city" name="city" type="text" required autocomplete="address-level2">
+      <span class="field-error" id="err-wa-city" role="alert"></span>
+    </div>
+
+    <div class="form-field">
+      <label for="wa-address">Full Address *</label>
+      <textarea id="wa-address" name="address" required autocomplete="street-address" style="min-height:76px;"></textarea>
+      <span class="field-error" id="err-wa-address" role="alert"></span>
+    </div>
+
+    <div class="form-field">
+      <label for="wa-notes">Delivery Notes (Optional)</label>
+      <input id="wa-notes" name="notes" type="text" placeholder="Gift note or landmark...">
+    </div>
+
+    <div class="wa-summary-box" id="wa-checkout-summary"></div>
+
+    <button type="submit" class="btn-pill" id="wa-submit-order" style="width:100%;">
+      Confirm &amp; Order on WhatsApp
+    </button>
+  </form>
+</div>

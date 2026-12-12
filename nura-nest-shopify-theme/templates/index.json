@@ -1,0 +1,41 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero"
+    },
+    "featured": {
+      "type": "featured-products"
+    },
+    "values": {
+      "type": "brand-values",
+      "blocks": {
+        "v1": {
+          "type": "value",
+          "settings": {
+            "title": "First-Bath Gentle",
+            "text": "Formulated for delicate newborn skin and reactive adult complexions without harsh foaming agents."
+          }
+        },
+        "v2": {
+          "type": "value",
+          "settings": {
+            "title": "Cold-Processed Purity",
+            "text": "Slow-cured in small batches to lock in natural glycerin, vitamins, and velvety botanical moisture."
+          }
+        },
+        "v3": {
+          "type": "value",
+          "settings": {
+            "title": "30-Day Glow Guarantee",
+            "text": "Experience our bars for a full month. If your skin does not love it, returns are effortless."
+          }
+        }
+      },
+      "block_order": ["v1", "v2", "v3"]
+    },
+    "story": {
+      "type": "story-banner"
+    }
+  },
+  "order": ["hero", "featured", "values", "story"]
+}

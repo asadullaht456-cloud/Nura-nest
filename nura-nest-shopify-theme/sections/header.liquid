@@ -1,0 +1,156 @@
+{% if section.settings.announcement != blank %}
+  <div class="announcement-bar">
+    {{ section.settings.announcement }}
+  </div>
+{% endif %}
+
+<header class="site-header">
+  <nav class="header-inner" aria-label="Main navigation">
+    <button
+      type="button"
+      class="hamburger-btn"
+      id="mobile-menu-open"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
+    <a class="brand-link" href="{{ routes.root_url }}">
+      <img
+        src="{{ 'nura-nest-icon.png' | asset_url }}"
+        alt="{{ section.settings.brand_name | default: 'Nura Nest Organics' | escape }}"
+        class="brand-icon"
+        width="40"
+        height="40"
+      >
+      <span class="brand-text">
+        <span class="brand-name">{{ section.settings.brand_name | default: 'Nura Nest Organics' }}</span>
+        <span class="brand-sub">{{ section.settings.brand_sub | default: 'Botanical Bath & Skin' }}</span>
+      </span>
+    </a>
+
+    <ul class="nav-menu">
+      {% if section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 %}
+        {% for link in linklists[section.settings.menu].links %}
+          <li>
+            <a href="{{ link.url }}" {% if link.active %}aria-current="page"{% endif %}>{{ link.title }}</a>
+          </li>
+        {% endfor %}
+      {% else %}
+        <li><a href="{{ routes.root_url }}" {% if template.name == 'index' %}aria-current="page"{% endif %}>{{ 'general.home' | t }}</a></li>
+        <li><a href="{{ routes.all_products_collection_url }}" {% if template.name == 'collection' %}aria-current="page"{% endif %}>{{ 'general.shop' | t }}</a></li>
+        <li><a href="/pages/about" {% if page.handle == 'about' %}aria-current="page"{% endif %}>{{ 'general.about' | t }}</a></li>
+        <li><a href="/pages/contact" {% if page.handle == 'contact' %}aria-current="page"{% endif %}>{{ 'general.contact' | t }}</a></li>
+      {% endif %}
+    </ul>
+
+    <div class="header-actions">
+      <button type="button" class="wishlist-nav-btn" id="search-open" aria-label="{{ 'general.search_our_site' | t }}" aria-controls="search-drawer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+      <button type="button" class="wishlist-nav-btn" id="wishlist-open" aria-label="Open saved wishlist" aria-controls="wishlist-drawer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+        <span class="bag-count" id="wishlist-count">0</span>
+      </button>
+      <button type="button" class="bag-btn" id="open" aria-label="Open shopping bag">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span>Bag</span>
+        <span class="bag-count" id="count">{{ cart.item_count }}</span>
+      </button>
+    </div>
+  </nav>
+
+  {% if template.name == 'collection' %}
+    <nav class="secondary-cat-bar" aria-label="Collection categories">
+      <div class="secondary-cat-inner">
+        <a href="{{ routes.all_products_collection_url }}" class="{% if collection.handle == 'all' %}active{% endif %}">All Botanicals</a>
+        {% for col in collections %}
+          {% if col.handle != 'all' %}
+            <a href="{{ col.url }}" class="{% if col.handle == collection.handle %}active{% endif %}">{{ col.title }}</a>
+          {% endif %}
+        {% endfor %}
+        {% for ptype in shop.types %}
+          {% if ptype != blank %}
+            <a href="{{ routes.all_products_collection_url }}?filter.p.product_type={{ ptype | url_encode }}">{{ ptype }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </nav>
+  {% endif %}
+</header>
+
+<div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+<aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation">
+  <div class="mobile-nav-head">
+    <a class="brand-link" href="{{ routes.root_url }}">
+      <img src="{{ 'nura-nest-icon.png' | asset_url }}" alt="Nura Nest Organics" class="brand-icon" width="36" height="36">
+      <span class="brand-name">{{ section.settings.brand_name | default: 'Nura Nest Organics' }}</span>
+    </a>
+    <button type="button" class="icon-close-btn" id="mobile-menu-close" aria-label="Close navigation menu">
+      {{ 'general.close' | t }}
+    </button>
+  </div>
+  <ul class="mobile-nav-links">
+    {% if section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 %}
+      {% for link in linklists[section.settings.menu].links %}
+        <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+      {% endfor %}
+    {% else %}
+      <li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li>
+      <li><a href="{{ routes.all_products_collection_url }}">{{ 'general.shop' | t }}</a></li>
+      <li><a href="/pages/about">{{ 'general.about' | t }}</a></li>
+      <li><a href="/pages/contact">{{ 'general.contact' | t }}</a></li>
+      <li><a href="{{ routes.cart_url }}">{{ 'cart.title' | t }}</a></li>
+    {% endif %}
+  </ul>
+  <div class="mobile-nav-foot">
+    {{ settings.brand_tagline | default: 'Pure care, from first bath to everyday glow.' }}
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "announcement",
+      "label": "Announcement bar text",
+      "default": "Pure care, from first bath to everyday glow. Free shipping over PKR 5,000."
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand name",
+      "default": "Nura Nest Organics"
+    },
+    {
+      "type": "text",
+      "id": "brand_sub",
+      "label": "Brand subtitle",
+      "default": "Botanical Bath & Skin"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

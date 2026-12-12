@@ -1,0 +1,35 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-about"
+    },
+    "values": {
+      "type": "brand-values",
+      "blocks": {
+        "a1": {
+          "type": "value",
+          "settings": {
+            "title": "First-Bath Safe",
+            "text": "Dermatologist-minded gentle cleansing crafted without sulfates, silicones, or synthetic perfumes."
+          }
+        },
+        "a2": {
+          "type": "value",
+          "settings": {
+            "title": "Whole Botanicals",
+            "text": "Raw honey, calendula blossoms, mineral sea clay, and activated charcoal sourced responsibly."
+          }
+        },
+        "a3": {
+          "type": "value",
+          "settings": {
+            "title": "Mindful Gifting",
+            "text": "Presented in reusable velvet keepsake pouches made for baby showers and everyday wellness."
+          }
+        }
+      },
+      "block_order": ["a1", "a2", "a3"]
+    }
+  },
+  "order": ["main", "values"]
+}

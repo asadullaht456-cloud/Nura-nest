@@ -1,0 +1,90 @@
+<div id="search-veil" class="drawer-veil" aria-hidden="true"></div>
+<aside
+  id="search-drawer"
+  class="side-drawer"
+  aria-label="{{ 'general.search_our_site' | t }}"
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+>
+  <div class="drawer-head">
+    <h2>{{ 'general.search_our_site' | t }}</h2>
+    <button type="button" class="icon-close-btn" id="search-close" aria-label="{{ 'general.close' | t }}">{{ 'general.close' | t }}</button>
+  </div>
+
+  <form action="{{ routes.search_url }}" method="get" class="search-drawer-form" role="search">
+    <label for="SearchCategory" class="skip-link">Category</label>
+    <select id="SearchCategory" class="search-cat-select" aria-label="Filter search by category">
+      <option value="">All Categories</option>
+      {% for col in collections %}
+        {% if col.handle != 'all' %}
+          <option value="{{ col.title | escape }}">{{ col.title }}</option>
+        {% endif %}
+      {% endfor %}
+      {% for ptype in shop.types %}
+        {% if ptype != blank %}
+          <option value="{{ ptype | escape }}">{{ ptype }}</option>
+        {% endif %}
+      {% endfor %}
+    </select>
+
+    <div class="search-input-wrap">
+      <svg class="search-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <label for="PredictiveSearchInput" class="skip-link">{{ 'general.search' | t }}</label>
+      <input
+        id="PredictiveSearchInput"
+        type="search"
+        name="q"
+        placeholder="Search cleansers, honey bars, gift pouches..."
+        autocomplete="off"
+      >
+    </div>
+  </form>
+
+  <div class="search-drawer-body">
+    <div id="search-results-wrap" hidden>
+      <h3 class="search-section-label" id="search-results-heading">Search Results</h3>
+      <div id="search-results-list" class="search-results-list"></div>
+    </div>
+
+    <div id="search-inspiration-wrap">
+      <h3 class="search-section-label">Need some inspiration?</h3>
+      <div class="search-results-list">
+        {% assign insp_products = collections.all.products %}
+        {% if insp_products.size > 0 %}
+          {% for p in insp_products limit: 4 %}
+            <a href="{{ p.url }}" class="search-result-row">
+              {% if p.featured_image %}
+                <img src="{{ p.featured_image | image_url: width: 160 }}" alt="{{ p.title | escape }}" width="64" height="64" loading="lazy">
+              {% else %}
+                <img src="{{ '1.jpeg' | asset_url }}" alt="{{ p.title | escape }}" width="64" height="64" loading="lazy">
+              {% endif %}
+              <div>
+                <div class="drawer-row__title">{{ p.title }}</div>
+                <div class="drawer-row__meta">{{ p.price | money }}</div>
+              </div>
+            </a>
+          {% endfor %}
+        {% else %}
+          <a href="{{ routes.all_products_collection_url }}" class="search-result-row">
+            <img src="{{ '1.jpeg' | asset_url }}" alt="Activated Charcoal Detox Bar" width="64" height="64" loading="lazy">
+            <div>
+              <div class="drawer-row__title">Activated Charcoal Detox Bar</div>
+              <div class="drawer-row__meta">PKR 1,800</div>
+            </div>
+          </a>
+          <a href="{{ routes.all_products_collection_url }}" class="search-result-row">
+            <img src="{{ '5.jpeg' | asset_url }}" alt="Golden Honey & Calendula Bar" width="64" height="64" loading="lazy">
+            <div>
+              <div class="drawer-row__title">Golden Honey &amp; Calendula Bar</div>
+              <div class="drawer-row__meta">PKR 1,600</div>
+            </div>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</aside>

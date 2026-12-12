@@ -1,0 +1,112 @@
+<section class="hero-section">
+  <div class="hero-grid">
+    <div class="reveal">
+      {% if section.settings.badge != blank %}
+        <span class="hero-badge">{{ section.settings.badge }}</span>
+      {% endif %}
+      <h1 class="hero-title">{{ section.settings.heading }}</h1>
+      <p class="hero-tagline">{{ section.settings.text }}</p>
+      <div class="hero-ctas">
+        <a class="btn-pill" href="{{ section.settings.link | default: routes.all_products_collection_url }}">
+          {{ section.settings.button }}
+        </a>
+        {% if section.settings.secondary_button != blank %}
+          <a class="btn-pill btn-pill--outline" href="{{ section.settings.secondary_link | default: '/pages/about' }}">
+            {{ section.settings.secondary_button }}
+          </a>
+        {% endif %}
+      </div>
+      <div class="hero-trust">
+        <span><i></i> 100% Organic Botanicals</span>
+        <span><i></i> Baby &amp; Sensitive Skin Safe</span>
+        <span><i></i> Small-Batch Handcrafted</span>
+      </div>
+    </div>
+
+    <div class="hero-media reveal">
+      <div class="hero-img-frame">
+        {% if section.settings.image %}
+          {{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'eager', widths: '400,600,800,1000', alt: section.settings.heading }}
+        {% else %}
+          <img src="{{ '3.jpeg' | asset_url }}" alt="Nura Nest Organics handcrafted botanical soaps" loading="eager">
+        {% endif %}
+      </div>
+      {% if section.settings.floating_title != blank %}
+        <div class="hero-floating-card">
+          <strong>{{ section.settings.floating_title }}</strong>
+          <span>{{ section.settings.floating_subtitle }}</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Eyebrow badge",
+      "default": "Small-Batch Botanical Skincare"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Pure care, from first bath to everyday glow."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description",
+      "default": "Cold-processed organic bars and soothing botanical essentials crafted without sulfates, synthetic dyes, or harsh fragrances."
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Primary button label",
+      "default": "Shop Bestsellers"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button",
+      "label": "Secondary button label",
+      "default": "Our Story"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image"
+    },
+    {
+      "type": "text",
+      "id": "floating_title",
+      "label": "Floating card title",
+      "default": "Dermatologist Loved"
+    },
+    {
+      "type": "text",
+      "id": "floating_subtitle",
+      "label": "Floating card subtitle",
+      "default": "Gentle for newborns & radiant skin"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %}

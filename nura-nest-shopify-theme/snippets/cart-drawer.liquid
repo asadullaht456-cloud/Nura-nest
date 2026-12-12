@@ -1,0 +1,40 @@
+<div id="veil" aria-hidden="true"></div>
+<aside id="drawer" aria-label="{{ 'cart.title' | t }}" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="drawer-head">
+    <h2>{{ 'cart.title' | t }}</h2>
+    <button type="button" class="icon-close-btn" id="close" aria-label="{{ 'general.close' | t }}">{{ 'general.close' | t }}</button>
+  </div>
+
+  <div class="shipping-meter">
+    <span id="shipping-text"></span>
+    <div class="shipping-track"><div class="shipping-fill" id="shipping-fill"></div></div>
+  </div>
+
+  <div id="items"></div>
+
+  {% if settings.show_cart_note %}
+    <div class="drawer-note">
+      <label for="cart-drawer-note">{{ 'cart.note_label' | t }}</label>
+      <textarea id="cart-drawer-note" placeholder="Optional gift message or care notes...">{{ cart.note }}</textarea>
+    </div>
+  {% endif %}
+
+  <div class="drawer-foot">
+    <div class="drawer-total">
+      <span>{{ 'cart.subtotal' | t }}</span>
+      <span id="sum">{{ cart.total_price | money }}</span>
+    </div>
+    <div class="drawer-actions">
+      <button
+        type="button"
+        class="btn-pill"
+        id="drawer-wa-checkout"
+        data-open-wa-checkout
+        {% if cart.item_count == 0 %}disabled aria-disabled="true"{% endif %}
+      >
+        {{ 'cart.checkout' | t }}
+      </button>
+      <a class="btn-pill btn-pill--outline" href="{{ routes.cart_url }}">{{ 'cart.view_bag' | t }}</a>
+    </div>
+  </div>
+</aside>

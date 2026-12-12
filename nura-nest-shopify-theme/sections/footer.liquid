@@ -1,0 +1,99 @@
+{%- assign store_email = settings.contact_email -%}
+{%- assign wa_number = settings.whatsapp_number | replace: '+', '' | replace: ' ', '' | replace: '-', '' -%}
+{%- assign wa_greeting = settings.whatsapp_greeting | url_encode -%}
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-wrap">
+        <img
+          src="{{ 'nura-nest-logo-full.png' | asset_url }}"
+          alt="Nura Nest Organics"
+          class="footer-logo"
+          width="150"
+          height="150"
+          loading="lazy"
+        >
+      </div>
+      <p class="footer-tagline">{{ section.settings.tagline | default: 'Pure care, from first bath to everyday glow.' }}</p>
+      <p class="footer-desc">{{ section.settings.about_text }}</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Shop & Care</h4>
+      <ul>
+        <li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li>
+        <li><a href="{{ routes.all_products_collection_url }}">All Organics</a></li>
+        <li><a href="{{ routes.cart_url }}">{{ 'cart.title' | t }}</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Our Nest</h4>
+      <ul>
+        <li><a href="/pages/about">About Us</a></li>
+        <li><a href="/pages/contact">Contact & Care</a></li>
+        {% if store_email != blank %}
+          <li><a href="mailto:{{ store_email }}">{{ store_email }}</a></li>
+        {% endif %}
+        {% if wa_number != blank %}
+          <li>
+            <span>WhatsApp: +{{ wa_number }}</span>
+            <br>
+            <a href="https://wa.me/{{ wa_number }}?text={{ wa_greeting }}" target="_blank" rel="noopener noreferrer" style="color:var(--gold-light);text-decoration:underline;">
+              {{ 'contact.chat_with_us' | t }}
+            </a>
+          </li>
+        {% endif %}
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>{{ section.settings.newsletter_heading }}</h4>
+      <p style="font-size:14px;color:rgba(246,241,230,0.82);">{{ section.settings.newsletter_text }}</p>
+      {% form 'customer', class: 'newsletter-form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label for="FooterNewsletter" class="skip-link">Email address</label>
+        <input id="FooterNewsletter" type="email" name="contact[email]" placeholder="Your email address" required>
+        <button type="submit" class="btn-pill btn-pill--gold">Join</button>
+      {% endform %}
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© {{ 'now' | date: '%Y' }} {{ shop.name | default: 'Nura Nest Organics' }}. All rights reserved.</span>
+    <span>{{ section.settings.tagline | default: 'Pure care, from first bath to everyday glow.' }}</span>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Brand tagline",
+      "default": "Pure care, from first bath to everyday glow."
+    },
+    {
+      "type": "textarea",
+      "id": "about_text",
+      "label": "Footer description",
+      "default": "Small-batch, cold-processed botanical soaps and organic skincare crafted gently for babies, sensitive skin, and daily rituals."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "Join the Nest"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_text",
+      "label": "Newsletter text",
+      "default": "Receive seasonal batch releases, gentle skin guides, and 10% off your first ritual."
+    }
+  ]
+}
+{% endschema %}

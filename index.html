@@ -1,0 +1,3966 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nura Nest Organics – Pure care, from first bath to everyday glow.</title>
+  <meta name="description"
+    content="Pure care, from first bath to everyday glow. Small-batch cold-processed botanical soaps and organic skincare.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/nura-nest-icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --serif: 'Libre Baskerville', Georgia, serif;
+      --sans: 'Poppins', system-ui, -apple-system, sans-serif;
+      --olive: #4a5d2e;
+      --olive-dark: #384821;
+      --olive-soft: #e9eee0;
+      --gold: #d4b46a;
+      --gold-light: #ebdbb0;
+      --gold-dark: #a6853c;
+      --cream: #f6f1e6;
+      --cream-alt: #ede5d4;
+      --surface: #fcfaf5;
+      --white: #ffffff;
+      --ink: #222918;
+      --mute: #5c6350;
+      --line: #ddd4c0;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 4px 16px rgba(34, 41, 24, 0.06);
+      --shadow-md: 0 12px 32px rgba(34, 41, 24, 0.1);
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--olive);
+      outline-offset: 3px;
+    }
+
+    /* Announcement Bar */
+    .announcement-bar {
+      background: var(--olive);
+      color: var(--cream);
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 0.03em;
+      padding: 9px 16px;
+      border-bottom: 1px solid rgba(212, 180, 106, 0.35);
+    }
+
+    .announcement-bar strong {
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 241, 230, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow var(--transition);
+    }
+
+    .site-header.scrolled {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      max-width: 1280px;
+      margin: auto;
+      padding: 12px 24px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--olive);
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold-dark);
+      font-weight: 500;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      padding: 0;
+      font-size: 15px;
+    }
+
+    .nav-menu a {
+      position: relative;
+      padding: 8px 2px;
+      transition: color var(--transition);
+    }
+
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      color: var(--olive);
+    }
+
+    .nav-menu a:hover::after,
+    .nav-menu a.active::after {
+      transform: scaleX(1);
+    }
+
+    .bag-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--olive);
+      color: var(--cream);
+      border: 1px solid var(--olive);
+      border-radius: 999px;
+      padding: 10px 18px;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .bag-btn:hover {
+      background: var(--olive-dark);
+      transform: translateY(-1px);
+    }
+
+    .bag-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .hamburger-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--olive);
+      padding: 0;
+    }
+
+    .hamburger-btn:hover {
+      background: var(--cream-alt);
+    }
+
+    /* Mobile Nav Drawer */
+    .mobile-nav-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 41, 24, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 60;
+    }
+
+    .mobile-nav-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: min(320px, 88vw);
+      background: var(--cream);
+      z-index: 72;
+      transform: translateX(-100%);
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.35s;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 24px 32px;
+      border-right: 1px solid var(--line);
+    }
+
+    body.nav-open .mobile-nav-backdrop {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    body.nav-open .mobile-nav-drawer {
+      transform: translateX(0);
+      visibility: visible;
+      pointer-events: auto;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+    }
+
+    .mobile-nav-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mobile-nav-links {
+      list-style: none;
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .mobile-nav-links a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-family: var(--serif);
+      font-size: 18px;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .mobile-nav-links a:hover,
+    .mobile-nav-links a.active {
+      background: var(--olive-soft);
+      color: var(--olive);
+    }
+
+    .mobile-nav-foot {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--mute);
+    }
+
+    /* Buttons & Utilities */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--olive);
+      color: var(--cream);
+      border: 1.5px solid var(--olive);
+      border-radius: 999px;
+      padding: 14px 30px;
+      min-height: 48px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: all var(--transition);
+    }
+
+    .btn-pill:hover {
+      background: var(--olive-dark);
+      border-color: var(--olive-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-pill--outline {
+      background: var(--surface);
+      color: var(--olive);
+      border-color: var(--olive);
+    }
+
+    .btn-pill--outline:hover {
+      background: var(--olive-soft);
+      color: var(--olive-dark);
+      border-color: var(--olive-dark);
+    }
+
+    .btn-pill--gold {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+
+    .btn-pill--gold:hover {
+      background: var(--gold-dark);
+      border-color: var(--gold-dark);
+      color: var(--white);
+    }
+
+    .icon-close-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 14px;
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 14px;
+    }
+
+    .icon-close-btn:hover {
+      background: var(--cream-alt);
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: auto;
+      padding: 72px 24px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 8px;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: var(--serif);
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .section-title {
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      color: var(--mute);
+      max-width: 52ch;
+      margin-top: 8px;
+    }
+
+    /* Page View Switching */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    /* Hero */
+    .hero-section {
+      background: radial-gradient(circle at 85% 20%, rgba(212, 180, 106, 0.2), transparent 48%), var(--cream);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.95fr;
+      min-height: min(76vh, 700px);
+      max-width: 1280px;
+      margin: auto;
+      align-items: center;
+      gap: 48px;
+      padding: 48px 24px 64px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--olive-soft);
+      color: var(--olive);
+      border: 1px solid rgba(74, 93, 46, 0.2);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.12;
+      max-width: 15ch;
+    }
+
+    .hero-tagline {
+      margin: 20px 0 32px;
+      color: var(--mute);
+      font-size: 17px;
+      max-width: 46ch;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--mute);
+    }
+
+    .hero-trust span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-trust i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    .hero-media {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-img-frame {
+      width: 100%;
+      max-width: 470px;
+      aspect-ratio: 4/5;
+      border-radius: 240px 240px 24px 24px;
+      overflow: hidden;
+      border: 3px solid var(--gold-light);
+      box-shadow: var(--shadow-md);
+      background: var(--cream-alt);
+    }
+
+    .hero-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-floating-card {
+      position: absolute;
+      bottom: 24px;
+      left: -10px;
+      background: rgba(252, 250, 245, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--gold-light);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-sm);
+      max-width: 230px;
+    }
+
+    .hero-floating-card strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 14px;
+      color: var(--olive);
+    }
+
+    .hero-floating-card span {
+      font-size: 12px;
+      color: var(--mute);
+    }
+
+    /* Product Grid (4 desktop, 2 mobile) */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold);
+    }
+
+    .product-card__media {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--cream-alt);
+    }
+
+    .product-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .product-card__media img {
+      transform: scale(1.05);
+    }
+
+    .product-card__badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      max-width: calc(100% - 58px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: var(--gold);
+      color: var(--ink);
+      border: 1px solid rgba(166, 133, 60, 0.45);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      z-index: 2;
+      letter-spacing: 0.02em;
+    }
+
+    .product-card__top-left {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .card-icon-btn {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      position: static;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(252, 250, 245, 0.94);
+      color: var(--olive);
+      transition: transform 0.3s ease-out, background 0.3s ease-out, color 0.3s ease-out, border-color 0.3s ease-out;
+    }
+
+    .card-icon-btn:hover {
+      transform: scale(1.06);
+      background: var(--surface);
+      border-color: var(--olive);
+    }
+
+    .card-icon-btn.is-saved,
+    .card-icon-btn.is-compared,
+    [data-wishlist-toggle].is-saved {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: var(--gold-light);
+    }
+
+    .wishlist-heart.is-saved svg {
+      fill: currentColor;
+    }
+
+    .product-card__actions-bar {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+      z-index: 3;
+    }
+
+    .product-card:hover .product-card__actions-bar,
+    .product-card:focus-within .product-card__actions-bar,
+    .product-card.is-tapped .product-card__actions-bar {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .card-qv-btn {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(252, 250, 245, 0.96);
+      color: var(--ink);
+      transition: background 0.3s ease-out, color 0.3s ease-out, border-color 0.3s ease-out;
+    }
+
+    .card-qv-btn:hover {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: var(--cream);
+    }
+
+    .card-qty-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(252, 250, 245, 0.96);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px 3px 2px 6px;
+    }
+
+    .card-qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .card-qty-stepper button {
+      width: 24px;
+      height: 32px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-weight: 600;
+      padding: 0;
+    }
+
+    .card-qty-stepper span {
+      min-width: 18px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .card-atc-pill {
+      flex: 1;
+      min-width: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid #141414;
+      background: #141414;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background 0.3s ease-out, transform 0.3s ease-out;
+    }
+
+    .card-atc-pill:hover {
+      background: var(--olive);
+      border-color: var(--olive);
+    }
+
+    .card-atc-pill:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .card-atc-pill--lg {
+      min-height: 48px;
+      padding: 12px 26px;
+      font-size: 14px;
+    }
+
+    .product-card__compare {
+      font-size: 13px;
+      color: var(--mute);
+      margin-left: 6px;
+    }
+
+    .product-card__excerpt {
+      display: none;
+      font-size: 13px;
+      color: var(--mute);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .product-card__list-actions {
+      display: none;
+    }
+
+    .product-card__body {
+      padding: 14px 4px 4px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-card__cat {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-dark);
+      font-weight: 500;
+    }
+
+    .product-card__title {
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1.35;
+      margin: 4px 0 6px;
+    }
+
+    .product-card__price {
+      margin-top: auto;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--olive);
+    }
+
+    /* Promise Band & Story Split */
+    .promise-band {
+      background: var(--cream-alt);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .promise-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+    }
+
+    .promise-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--olive-soft);
+      color: var(--olive);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      border: 1px solid rgba(212, 180, 106, 0.5);
+    }
+
+    .promise-item h3 {
+      font-size: 19px;
+      margin-bottom: 8px;
+      color: var(--olive);
+    }
+
+    .promise-item p {
+      font-size: 14px;
+      color: var(--mute);
+    }
+
+    .story-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .story-media {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 2px solid var(--gold-light);
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 4/3;
+      background: var(--cream-alt);
+    }
+
+    .story-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .story-copy p {
+      color: var(--mute);
+      margin: 16px 0 24px;
+    }
+
+    .story-points {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .story-points li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    .story-points li::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--olive);
+      flex-shrink: 0;
+    }
+
+    /* Collection Filters */
+    .page-hero {
+      background: var(--cream-alt);
+      border-bottom: 1px solid var(--line);
+      padding: 56px 24px;
+      text-align: center;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(30px, 4vw, 46px);
+      max-width: 24ch;
+      margin: 0 auto 12px;
+    }
+
+    .page-hero p {
+      color: var(--mute);
+      max-width: 56ch;
+      margin: auto;
+    }
+
+    /* Secondary Category Menu & Collection Toolbar */
+    .secondary-cat-bar {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .secondary-cat-bar.is-visible { display: block; }
+    .secondary-cat-inner {
+      max-width: 1280px; margin: auto; padding: 8px 24px;
+      display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    }
+    .secondary-cat-inner::-webkit-scrollbar { display: none; }
+    .secondary-cat-inner button {
+      flex-shrink: 0; padding: 6px 14px; border-radius: 999px; font-size: 13px;
+      color: var(--mute); border: 1px solid transparent; background: transparent;
+      transition: all 0.25s ease-out;
+    }
+    .secondary-cat-inner button:hover,
+    .secondary-cat-inner button.active {
+      background: var(--olive-soft); border-color: rgba(74, 93, 46, 0.25);
+      color: var(--olive); font-weight: 500;
+    }
+
+    .breadcrumb {
+      display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap;
+      gap: 8px; font-size: 13px; color: var(--mute); margin-bottom: 12px;
+    }
+    .breadcrumb a:hover { color: var(--olive); text-decoration: underline; }
+
+    .collection-toolbar {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+      margin-bottom: 28px; padding: 12px 16px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: var(--radius-md);
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 12px; }
+    .toolbar-count { font-size: 13px; color: var(--mute); }
+    .toolbar-right { display: flex; justify-content: flex-end; }
+    .filter-trigger-btn {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 8px 16px;
+      border-radius: 999px; border: 1px solid var(--olive); background: var(--surface);
+      color: var(--olive); font-size: 14px; font-weight: 500; transition: all 0.25s ease-out;
+    }
+    .filter-trigger-btn:hover { background: var(--olive); color: var(--cream); }
+    .view-switcher {
+      display: inline-flex; align-items: center; gap: 4px; background: var(--cream);
+      padding: 4px; border-radius: 999px; border: 1px solid var(--line);
+    }
+    .view-btn {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 34px;
+      padding: 0 8px; border: 0; border-radius: 999px; background: transparent;
+      color: var(--mute); font-size: 13px; font-weight: 500; transition: all 0.25s ease-out;
+    }
+    .view-btn:hover { color: var(--olive); }
+    .view-btn.active { background: var(--olive); color: var(--cream); }
+    .view-btn--mobile-1 { display: none; }
+
+    .product-grid { transition: opacity 0.28s ease-out, transform 0.28s ease-out; }
+    .product-grid.is-transitioning { opacity: 0.35; transform: translateY(6px); }
+    .product-grid[data-view-grid="1"] { grid-template-columns: 1fr; }
+    .product-grid[data-view-grid="2"] { grid-template-columns: repeat(2, 1fr); }
+    .product-grid[data-view-grid="3"] { grid-template-columns: repeat(3, 1fr); }
+    .product-grid[data-view-grid="4"] { grid-template-columns: repeat(4, 1fr); }
+    .product-grid[data-view-grid="5"] { grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .product-grid[data-view-grid="6"] { grid-template-columns: repeat(6, 1fr); gap: 14px; }
+    .product-grid[data-view-grid="5"] .product-card__badge,
+    .product-grid[data-view-grid="6"] .product-card__badge {
+      padding: 3px 8px;
+      font-size: 10px;
+    }
+    .product-grid[data-view-grid="6"] .card-qty-stepper { display: none; }
+    .product-grid[data-view-grid="list"] { grid-template-columns: 1fr; gap: 16px; }
+    .product-grid[data-view-grid="list"] .product-card {
+      display: grid; grid-template-columns: 180px 1fr auto; gap: 24px; align-items: center; padding: 16px;
+    }
+    .product-grid[data-view-grid="list"] .product-card__media { width: 180px; aspect-ratio: 1; }
+    .product-grid[data-view-grid="list"] .product-card__actions-bar { display: none; }
+    .product-grid[data-view-grid="list"] .product-card__excerpt { display: block; }
+    .product-grid[data-view-grid="list"] .product-card__list-actions {
+      display: flex; flex-direction: column; gap: 10px; min-width: 160px;
+    }
+    .product-grid[data-view-grid="list"] .product-card__list-actions .btn-pill,
+    .product-grid[data-view-grid="list"] .product-card__list-actions .card-atc-pill {
+      min-height: 44px; width: 100%;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 18px;
+      min-height: 44px;
+      font-size: 14px;
+      transition: all var(--transition);
+    }
+
+    .filter-pill:hover,
+    .filter-pill.active {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: var(--cream);
+    }
+
+    .sort-select {
+      padding: 10px 16px;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 14px;
+    }
+
+    /* PDP */
+    .pdp-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .pdp-gallery {
+      display: grid;
+      gap: 14px;
+    }
+
+    .pdp-main-img {
+      aspect-ratio: 1;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .pdp-main-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pdp-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .pdp-thumb {
+      aspect-ratio: 1;
+      padding: 0;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: var(--surface);
+    }
+
+    .pdp-thumb.active {
+      border-color: var(--olive);
+    }
+
+    .pdp-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pdp-title {
+      font-size: clamp(28px, 3.2vw, 38px);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .pdp-price {
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--olive);
+      margin-bottom: 18px;
+    }
+
+    .pdp-desc {
+      color: var(--mute);
+      margin-bottom: 24px;
+    }
+
+    .pdp-select {
+      width: 100%;
+      max-width: 320px;
+      padding: 12px 16px;
+      min-height: 46px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      margin-bottom: 18px;
+    }
+
+    .pdp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .qty-stepper button {
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: 0;
+      font-size: 18px;
+      color: var(--olive);
+    }
+
+    .qty-stepper span {
+      width: 38px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .pdp-accordions {
+      margin-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+
+    .pdp-accordions details {
+      border-bottom: 1px solid var(--line);
+      padding: 14px 0;
+    }
+
+    .pdp-accordions summary {
+      font-family: var(--serif);
+      font-size: 16px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pdp-accordions summary::after {
+      content: '+';
+      font-family: var(--sans);
+      font-size: 18px;
+      color: var(--olive);
+    }
+
+    .pdp-accordions details[open] summary::after {
+      content: '−';
+    }
+
+    .pdp-accordions details p {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--mute);
+    }
+
+    /* Contact & Cart Pages */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-card,
+    .contact-form-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .contact-info-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .contact-info-list li strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 15px;
+      color: var(--olive);
+    }
+
+    .contact-info-list li span {
+      font-size: 14px;
+      color: var(--mute);
+    }
+
+    .form-field {
+      margin-bottom: 18px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      min-height: 46px;
+    }
+
+    .form-field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-notice {
+      display: none;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--olive-soft);
+      border: 1px solid var(--olive);
+      color: var(--olive-dark);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .form-notice.show {
+      display: block;
+    }
+
+    .cart-page-wrap {
+      max-width: 960px;
+      margin: auto;
+      padding: 56px 24px;
+    }
+
+    .cart-table-row {
+      display: grid;
+      grid-template-columns: 84px 1fr auto auto;
+      gap: 18px;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-thumb {
+      width: 84px;
+      height: 84px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      background: var(--cream-alt);
+    }
+
+    /* Cart Drawer */
+    #veil {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 41, 24, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 70;
+    }
+
+    #drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: min(440px, 100%);
+      background: var(--surface);
+      z-index: 72;
+      transform: translateX(100%);
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.35s;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 24px;
+      box-shadow: -8px 0 32px rgba(34, 41, 24, 0.16);
+    }
+
+    body.open #veil {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    body.open #drawer {
+      transform: translateX(0);
+      visibility: visible;
+      pointer-events: auto;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .drawer-head h2 {
+      font-size: 21px;
+    }
+
+    .shipping-meter {
+      padding: 12px 0 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--mute);
+    }
+
+    .shipping-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--cream-alt);
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .shipping-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--olive), var(--gold));
+      transition: width 0.35s ease;
+    }
+
+    #items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 0;
+    }
+
+    .drawer-row {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .drawer-row img {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      background: var(--cream-alt);
+    }
+
+    .drawer-row__title {
+      font-family: var(--serif);
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .drawer-row__meta {
+      font-size: 12px;
+      color: var(--mute);
+      margin: 2px 0 8px;
+    }
+
+    .drawer-qty {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+    }
+
+    .drawer-qty button {
+      min-width: 34px;
+      min-height: 34px;
+      background: transparent;
+      border: 0;
+      color: var(--olive);
+      font-weight: 600;
+    }
+
+    .drawer-qty span {
+      min-width: 24px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .drawer-remove {
+      background: none;
+      border: 0;
+      color: var(--mute);
+      font-size: 12px;
+      text-decoration: underline;
+      min-height: 36px;
+      padding: 4px;
+    }
+
+    .drawer-foot {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .drawer-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .drawer-actions {
+      display: grid;
+      gap: 8px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--olive);
+      color: var(--cream);
+      padding: 64px 24px 32px;
+      border-top: 3px solid var(--gold);
+    }
+
+    .footer-grid {
+      max-width: 1280px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.8fr 0.8fr 1.2fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(246, 241, 230, 0.18);
+    }
+
+    .footer-logo-wrap {
+      background: var(--cream);
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .footer-logo {
+      width: 150px;
+      height: auto;
+    }
+
+    .footer-tagline {
+      color: var(--gold-light);
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .footer-desc {
+      font-size: 14px;
+      color: rgba(246, 241, 230, 0.82);
+      max-width: 34ch;
+    }
+
+    .footer-col h4 {
+      font-family: var(--serif);
+      color: var(--gold-light);
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .footer-col a {
+      color: rgba(246, 241, 230, 0.86);
+      transition: color var(--transition);
+    }
+
+    .footer-col a:hover {
+      color: var(--gold);
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 14px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 241, 230, 0.35);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--cream);
+      font-size: 14px;
+    }
+
+    .newsletter-form input::placeholder {
+      color: rgba(246, 241, 230, 0.65);
+    }
+
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 24px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: rgba(246, 241, 230, 0.72);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .nav-menu {
+        display: none;
+      }
+
+      .hamburger-btn {
+        display: inline-flex;
+      }
+
+      .hero-grid,
+      .story-split,
+      .pdp-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .hero-grid {
+        min-height: auto;
+        padding: 32px 20px 48px;
+      }
+
+      .hero-floating-card {
+        left: 12px;
+        bottom: 12px;
+      }
+
+      .promise-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .product-card__quick {
+        position: static;
+        opacity: 1;
+        transform: none;
+        margin-top: 10px;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 48px 16px;
+      }
+
+      .header-inner {
+        padding: 8px 12px;
+        gap: 8px;
+      }
+
+      .brand-link {
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .brand-icon {
+        width: 30px;
+        height: 30px;
+      }
+
+      .brand-name {
+        font-size: 14px;
+        white-space: nowrap;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .header-actions {
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .wishlist-nav-btn {
+        padding: 6px 8px;
+        min-width: 40px;
+        min-height: 40px;
+      }
+
+      .bag-btn {
+        padding: 6px 10px;
+        gap: 5px;
+        font-size: 12px;
+        min-height: 40px;
+      }
+
+      .bag-count {
+        min-width: 18px;
+        height: 18px;
+        font-size: 11px;
+      }
+
+      #drawer,
+      .side-drawer {
+        width: 100%;
+        padding: 18px 16px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+      }
+
+      .cart-table-row {
+        grid-template-columns: 64px 1fr;
+      }
+    }
+
+    @media (hover: none) {
+      .product-card__quick {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* Wishlist, Search, Drawer & Toast */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wishlist-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--olive);
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .wishlist-nav-btn:hover {
+      background: var(--olive-soft);
+      border-color: var(--olive);
+    }
+
+    .collection-search {
+      padding: 10px 16px;
+      min-height: 44px;
+      min-width: 220px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 14px;
+    }
+
+    .drawer-veil {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 41, 24, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 70;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: min(440px, 100%);
+      background: var(--surface);
+      z-index: 72;
+      transform: translateX(100%);
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.35s;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 24px;
+      box-shadow: -8px 0 32px rgba(34, 41, 24, 0.16);
+    }
+
+    body.wishlist-open .drawer-veil {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    body.wishlist-open .side-drawer {
+      transform: translateX(0);
+      visibility: visible;
+      pointer-events: auto;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+    }
+
+    .nura-toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      max-width: min(360px, calc(100vw - 32px));
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--olive);
+      color: var(--cream);
+      border: 1px solid var(--gold);
+      box-shadow: var(--shadow-md);
+      font-size: 13px;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .nura-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Filter Drawer, Search Drawer, Quick View Modal, Slider & Back-to-Top */
+    .side-drawer--left {
+      left: 0; right: auto; transform: translateX(-100%);
+      box-shadow: 8px 0 32px rgba(34, 41, 24, 0.16);
+    }
+    body.filter-open #filter-veil { opacity: 1; pointer-events: auto; }
+    body.filter-open #filter-drawer {
+      transform: translateX(0); visibility: visible; pointer-events: auto;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+    }
+    body.search-open #search-veil { opacity: 1; pointer-events: auto; }
+    body.search-open #search-drawer {
+      transform: translateX(0); visibility: visible; pointer-events: auto;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+    }
+    .drawer-subcount { display: block; font-size: 12px; color: var(--mute); margin-top: 2px; }
+    .filter-drawer-body { flex: 1; overflow-y: auto; padding: 12px 0; }
+    .filter-group { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .filter-group__title { font-family: var(--serif); font-size: 15px; color: var(--olive); margin-bottom: 12px; }
+    .filter-check-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+    .filter-check-label { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; min-height: 32px; }
+    .filter-check-label input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--olive); }
+    .filter-count { margin-left: auto; font-size: 12px; color: var(--mute); }
+    .filter-drawer-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .price-range-widget { padding-top: 8px; }
+    .dual-range { position: relative; height: 28px; display: flex; align-items: center; }
+    .dual-range__track { position: relative; width: 100%; height: 5px; border-radius: 999px; background: var(--cream-alt); }
+    .dual-range__fill { position: absolute; top: 0; height: 100%; background: var(--olive); border-radius: 999px; }
+    .dual-range input[type="range"] {
+      position: absolute; left: 0; top: 0; width: 100%; height: 28px; margin: 0;
+      background: transparent; pointer-events: none; -webkit-appearance: none; appearance: none;
+    }
+    .dual-range input[type="range"]::-webkit-slider-thumb {
+      pointer-events: auto; -webkit-appearance: none; appearance: none; width: 18px; height: 18px;
+      border-radius: 50%; background: var(--olive); border: 2px solid var(--cream);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); cursor: pointer;
+    }
+    .dual-range input[type="range"]::-moz-range-thumb {
+      pointer-events: auto; width: 18px; height: 18px; border-radius: 50%;
+      background: var(--olive); border: 2px solid var(--cream); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); cursor: pointer;
+    }
+    .price-inputs-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+    .price-input-box { flex: 1; }
+    .price-input-box label { display: block; font-size: 11px; color: var(--mute); margin-bottom: 4px; }
+    .price-input-box input {
+      width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line);
+      border-radius: 8px; background: var(--white); font-size: 14px;
+    }
+
+    .search-drawer-form { display: grid; gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .search-cat-select {
+      width: 100%; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line);
+      border-radius: 999px; background: var(--white); font-size: 14px;
+    }
+    .search-input-wrap { position: relative; }
+    .search-input-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--mute); pointer-events: none; }
+    .search-input-wrap input {
+      width: 100%; min-height: 46px; padding: 10px 14px 10px 42px;
+      border: 1px solid var(--line); border-radius: 999px; background: var(--white); font-size: 14px;
+    }
+    .search-drawer-body { flex: 1; overflow-y: auto; padding: 14px 0; }
+    .search-section-label { font-family: var(--serif); font-size: 15px; color: var(--olive); margin-bottom: 10px; }
+    .search-results-list { display: grid; gap: 10px; }
+    .search-result-row {
+      display: flex; align-items: center; gap: 12px; padding: 8px;
+      border-radius: var(--radius-sm); border: 1px solid transparent; transition: all 0.25s ease-out;
+    }
+    .search-result-row:hover { background: var(--cream); border-color: var(--line); }
+    .search-result-row img { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+
+    .modal-veil {
+      position: fixed; inset: 0; background: rgba(34, 41, 24, 0.55);
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease; z-index: 80;
+    }
+    .qv-modal {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -46%) scale(0.96);
+      width: min(860px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      padding: 28px; box-shadow: var(--shadow-md); z-index: 81; opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.3s ease-out, transform 0.3s ease-out, visibility 0s linear 0.3s;
+    }
+    body.qv-open .modal-veil { opacity: 1; pointer-events: auto; }
+    body.qv-open .qv-modal {
+      opacity: 1; transform: translate(-50%, -50%) scale(1); visibility: visible; pointer-events: auto;
+      transition: opacity 0.3s ease-out, transform 0.3s ease-out, visibility 0s;
+    }
+    .qv-close { position: absolute; top: 16px; right: 16px; }
+    .qv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .qv-media { aspect-ratio: 1; border-radius: var(--radius-md); overflow: hidden; background: var(--cream-alt); }
+    .qv-media img { width: 100%; height: 100%; object-fit: cover; }
+    .qv-title { font-size: 26px; line-height: 1.25; margin-bottom: 10px; }
+
+    .slider-arrows { display: inline-flex; gap: 8px; }
+    .slider-arrow-btn {
+      width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--olive);
+      background: var(--surface); color: var(--olive); display: inline-flex; align-items: center; justify-content: center;
+      transition: background 0.25s ease-out, color 0.25s ease-out, opacity 0.25s ease-out;
+    }
+    .slider-arrow-btn:hover:not(:disabled) { background: var(--olive); color: var(--cream); }
+    .slider-arrow-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .rec-slider-track {
+      display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory;
+      scrollbar-width: none; cursor: grab; padding-bottom: 8px;
+    }
+    .rec-slider-track::-webkit-scrollbar { display: none; }
+    .rec-slider-track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+    .rec-slider-item { flex: 0 0 calc(25% - 15px); scroll-snap-align: start; }
+
+    /* Floating WhatsApp Chat Button & Back To Top Button */
+    .wa-float-btn {
+      position: fixed; right: 22px; bottom: 22px; width: 52px; height: 52px; border-radius: 50%;
+      background: var(--olive); color: var(--cream); border: 2px solid var(--gold);
+      box-shadow: var(--shadow-md); display: inline-flex; align-items: center; justify-content: center;
+      z-index: 36; transition: transform 0.28s ease-out, background 0.25s ease-out;
+    }
+    .wa-float-btn:hover { background: var(--olive-dark); transform: translateY(-2px) scale(1.04); }
+
+    .back-to-top {
+      position: fixed; right: 25px; bottom: 84px; width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid var(--gold); background: var(--surface); color: var(--olive);
+      display: inline-flex; align-items: center; justify-content: center; box-shadow: var(--shadow-md);
+      z-index: 35; opacity: 0; transform: translateY(14px); pointer-events: none;
+      transition: opacity 0.3s ease-out, transform 0.3s ease-out, background 0.25s ease-out;
+    }
+    .back-to-top.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .back-to-top:hover { background: var(--olive); color: var(--cream); }
+
+    .wa-modal { width: min(560px, calc(100vw - 32px)); }
+    body.wa-open #wa-checkout-veil { opacity: 1; pointer-events: auto; }
+    body.wa-open #wa-checkout-modal {
+      opacity: 1; transform: translate(-50%, -50%) scale(1); visibility: visible; pointer-events: auto;
+      transition: opacity 0.3s ease-out, transform 0.3s ease-out, visibility 0s;
+    }
+    .wa-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .wa-summary-box {
+      background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: 12px 14px; font-size: 13px; margin-bottom: 16px;
+    }
+    .wa-summary-box div { display: flex; justify-content: space-between; padding: 3px 0; }
+    .wa-summary-box .wa-summary-total {
+      border-top: 1px solid var(--line); margin-top: 6px; padding-top: 8px;
+      font-weight: 600; color: var(--olive); font-size: 15px;
+    }
+    .field-error { display: block; font-size: 12px; color: #a12b2b; margin-top: 4px; min-height: 16px; }
+    .form-notice--error { background: #fdf2f2; border-color: #c53030; color: #7b1e1e; }
+    .contact-btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hp-field { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; pointer-events: none; }
+    @media (max-width: 640px) { .wa-form-grid { grid-template-columns: 1fr; gap: 0; } }
+
+    @media (max-width: 1024px) {
+      .rec-slider-item { flex: 0 0 calc(33.333% - 14px); }
+    }
+    @media (max-width: 900px) {
+      .collection-toolbar { grid-template-columns: 1fr; gap: 12px; }
+      .toolbar-left { justify-content: space-between; }
+      .view-switcher { justify-self: center; }
+      .toolbar-right { justify-content: stretch; }
+      .toolbar-right .sort-select { width: 100%; }
+      .qv-grid { grid-template-columns: 1fr; }
+      .rec-slider-item { flex: 0 0 calc(50% - 10px); }
+      .product-grid[data-view-grid="list"] .product-card { grid-template-columns: 110px 1fr; gap: 14px; }
+      .product-grid[data-view-grid="list"] .product-card__media { width: 110px; }
+      .product-grid[data-view-grid="list"] .product-card__list-actions { grid-column: 1 / -1; flex-direction: row; }
+    }
+    @media (max-width: 640px) {
+      .view-btn--desktop { display: none; }
+      .view-btn--mobile-1 { display: inline-flex; }
+      .rec-slider-item { flex: 0 0 78%; }
+      .product-card__badge {
+        top: 6px;
+        right: 6px;
+        max-width: calc(100% - 54px);
+        padding: 3px 8px;
+        font-size: 10px;
+      }
+      .product-card__top-left {
+        top: 6px;
+        left: 6px;
+        gap: 8px;
+      }
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="announcement-bar">
+    <strong>Pure care, from first bath to everyday glow.</strong> Free shipping on orders over PKR 5,000.
+  </div>
+
+  <header class="site-header">
+    <nav class="header-inner" aria-label="Main navigation">
+      <button type="button" class="hamburger-btn" id="mobile-menu-open" aria-label="Open navigation menu"
+        aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <a class="brand-link" href="#home" data-route="home">
+        <img src="assets/nura-nest-icon.png" alt="Nura Nest Organics" class="brand-icon" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-name">Nura Nest Organics</span>
+          <span class="brand-sub">Botanical Bath &amp; Skin</span>
+        </span>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="#home" data-route="home" class="active">Home</a></li>
+        <li><a href="#collection" data-route="collection">Shop</a></li>
+        <li><a href="#about" data-route="about">About</a></li>
+        <li><a href="#contact" data-route="contact">Contact</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <button type="button" class="wishlist-nav-btn" id="search-open" aria-label="Search our site" aria-controls="search-drawer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button type="button" class="wishlist-nav-btn" id="wishlist-open" aria-label="Open saved wishlist" aria-controls="wishlist-drawer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+            </path>
+          </svg>
+          <span class="bag-count" id="wishlist-count">0</span>
+        </button>
+        <button type="button" class="bag-btn" id="open" aria-label="Open shopping bag">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Bag</span>
+          <span class="bag-count" id="count">0</span>
+        </button>
+      </div>
+    </nav>
+    <nav class="secondary-cat-bar" id="secondary-cat-bar" aria-label="Collection categories">
+      <div class="secondary-cat-inner" id="secondary-cat-inner"></div>
+    </nav>
+  </header>
+
+  <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+  <aside class="mobile-nav-drawer" aria-label="Mobile navigation">
+    <div class="mobile-nav-head">
+      <a class="brand-link" href="#home" data-route="home">
+        <img src="assets/nura-nest-icon.png" alt="Nura Nest Organics" class="brand-icon" width="36" height="36">
+        <span class="brand-name">Nura Nest Organics</span>
+      </a>
+      <button type="button" class="icon-close-btn" id="mobile-menu-close">Close</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="#home" data-route="home" class="active">Home</a></li>
+      <li><a href="#collection" data-route="collection">Shop All</a></li>
+      <li><a href="#about" data-route="about">About Us</a></li>
+      <li><a href="#contact" data-route="contact">Contact</a></li>
+      <li><a href="#cart" data-route="cart">Your Bag</a></li>
+    </ul>
+    <div class="mobile-nav-foot">Pure care, from first bath to everyday glow.</div>
+  </aside>
+
+  <main>
+    <!-- HOME VIEW -->
+    <div id="view-home" class="page-view active">
+      <section class="hero-section">
+        <div class="hero-grid">
+          <div class="reveal">
+            <span class="hero-badge">Small-Batch Botanical Skincare</span>
+            <h1 class="hero-title">Pure care, from first bath to everyday glow.</h1>
+            <p class="hero-tagline">Cold-processed organic soap bars and soothing botanical rituals crafted without
+              sulfates, synthetic dyes, or harsh fragrances.</p>
+            <div class="hero-ctas">
+              <a class="btn-pill" href="#collection" data-route="collection">Shop Bestsellers</a>
+              <a class="btn-pill btn-pill--outline" href="#about" data-route="about">Our Story</a>
+            </div>
+            <div class="hero-trust">
+              <span><i></i> 100% Organic Botanicals</span>
+              <span><i></i> Baby &amp; Sensitive Skin Safe</span>
+              <span><i></i> Small-Batch Handcrafted</span>
+            </div>
+          </div>
+
+          <div class="hero-media reveal">
+            <div class="hero-img-frame">
+              <img src="assets/3.jpeg" alt="Nura Nest Organics botanical soap collection">
+            </div>
+            <div class="hero-floating-card">
+              <strong>Dermatologist Loved</strong>
+              <span>Gentle for newborns &amp; radiant skin</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Crafted in Small Batches</span>
+            <h2 class="section-title">Botanical Bestsellers</h2>
+            <p class="section-subtitle">Nourishing cold-processed soaps and bath rituals loved by every skin type.</p>
+          </div>
+          <a class="btn-pill btn-pill--outline" href="#collection" data-route="collection">View All</a>
+        </div>
+        <div class="product-grid" id="home-grid"></div>
+      </section>
+
+      <section class="promise-band">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">The Nura Nest Promise</span>
+              <h2 class="section-title">Gentle on first bath, radiant every day.</h2>
+            </div>
+          </div>
+          <div class="promise-grid">
+            <div class="promise-item reveal">
+              <div class="promise-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h3>First-Bath Gentle</h3>
+              <p>Formulated for delicate newborn skin and reactive adult complexions without harsh foaming agents.</p>
+            </div>
+            <div class="promise-item reveal">
+              <div class="promise-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 3" />
+                </svg>
+              </div>
+              <h3>Cold-Processed Purity</h3>
+              <p>Slow-cured in small batches for 4 weeks to lock in natural glycerin, vitamins, and velvety moisture.
+              </p>
+            </div>
+            <div class="promise-item reveal">
+              <div class="promise-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+              </div>
+              <h3>30-Day Glow Guarantee</h3>
+              <p>Experience our botanical bars for a full month. If your skin does not love it, returns are effortless.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap">
+        <div class="story-split">
+          <div class="story-media reveal">
+            <img src="assets/8.jpeg" alt="Nura Nest Organics velvet gift pouch and handmade bars" width="800"
+              height="600" loading="lazy">
+          </div>
+          <div class="story-copy reveal">
+            <span class="eyebrow">Rooted in Nature</span>
+            <h2 class="section-title">From a mother's kitchen table to your daily glow.</h2>
+            <p>Nura Nest Organics began with a simple promise: craft bath essentials pure enough for a baby's first bath
+              and effective enough for everyday radiance.</p>
+            <ul class="story-points">
+              <li>Ethically harvested olive, coconut &amp; sweet almond oils</li>
+              <li>Hand-poured in small batches &amp; cured for 4 weeks</li>
+              <li>Gift-ready velvet keepsake pouches &amp; kraft packaging</li>
+            </ul>
+            <a class="btn-pill" href="#about" data-route="about">Read Our Story</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- COLLECTION VIEW -->
+    <div id="view-collection" class="page-view">
+      <div class="page-hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="#home" data-route="home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="#collection" data-route="collection">Collections</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" id="collection-breadcrumb-title">All Botanicals</span>
+        </nav>
+        <span class="eyebrow">Nura Nest Organics</span>
+        <h1>All Botanical Bath &amp; Skincare</h1>
+        <p>Explore our complete collection of cold-processed bars, soothing first-bath cleansers, and mineral glow
+          rituals.</p>
+      </div>
+      <section class="wrap">
+        <div class="collection-toolbar">
+          <div class="toolbar-left">
+            <button type="button" class="filter-trigger-btn" id="filter-open" aria-controls="filter-drawer" aria-expanded="false">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+              </svg>
+              <span>Filter</span>
+            </button>
+            <span class="toolbar-count" id="toolbar-results-count">8 products</span>
+          </div>
+
+          <div class="view-switcher" role="group" aria-label="View layout">
+            <button type="button" class="view-btn view-btn--list" data-view="list" aria-label="List view" aria-pressed="false" title="List view">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line>
+                <circle cx="4" cy="6" r="1"></circle><circle cx="4" cy="12" r="1"></circle><circle cx="4" cy="18" r="1"></circle>
+              </svg>
+            </button>
+            <button type="button" class="view-btn view-btn--mobile-1" data-view="1" aria-label="1 column view" aria-pressed="false" title="1 column">1</button>
+            <button type="button" class="view-btn" data-view="2" aria-label="2 columns view" aria-pressed="false" title="2 columns">2</button>
+            <button type="button" class="view-btn view-btn--desktop" data-view="3" aria-label="3 columns view" aria-pressed="false" title="3 columns">3</button>
+            <button type="button" class="view-btn view-btn--desktop active" data-view="4" aria-label="4 columns view" aria-pressed="true" title="4 columns">4</button>
+            <button type="button" class="view-btn view-btn--desktop" data-view="5" aria-label="5 columns view" aria-pressed="false" title="5 columns">5</button>
+            <button type="button" class="view-btn view-btn--desktop" data-view="6" aria-label="6 columns view" aria-pressed="false" title="6 columns">6</button>
+          </div>
+
+          <div class="toolbar-right">
+            <select id="collection-sort" class="sort-select" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="most-relevant">Most relevant</option>
+              <option value="best-selling">Best selling</option>
+              <option value="title-asc">A-Z</option>
+              <option value="title-desc">Z-A</option>
+              <option value="price-asc">Price low to high</option>
+              <option value="price-desc">Price high to low</option>
+              <option value="date-asc">Date old to new</option>
+              <option value="date-desc">Date new to old</option>
+            </select>
+          </div>
+        </div>
+        <div class="product-grid" id="collection-grid" data-view-grid="4"></div>
+      </section>
+    </div>
+
+    <!-- PRODUCT DETAIL VIEW -->
+    <div id="view-product" class="page-view">
+      <section class="wrap">
+        <div style="margin-bottom:20px;">
+          <a href="#collection" data-route="collection"
+            style="font-size:14px;color:var(--olive);text-decoration:underline;">← Back to all products</a>
+        </div>
+        <div class="pdp-grid" id="pdp-container"></div>
+      </section>
+
+      <section class="wrap" style="padding-top:16px;" data-recommendations-slider>
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Complete Your Ritual</span>
+            <h2 class="section-title">You may also like</h2>
+            <p class="section-subtitle">Gentle botanical companions handcrafted in our studio.</p>
+          </div>
+          <div class="slider-arrows" role="group" aria-label="Slider controls">
+            <button type="button" class="slider-arrow-btn" id="rec-prev" aria-label="Previous products" disabled>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="slider-arrow-btn" id="rec-next" aria-label="Next products">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="rec-slider-track" id="rec-slider-track" tabindex="0" aria-label="You may also like"></div>
+      </section>
+    </div>
+
+    <!-- CART VIEW -->
+    <div id="view-cart" class="page-view">
+      <div class="cart-page-wrap" id="cart-page-container"></div>
+    </div>
+
+    <!-- ABOUT VIEW -->
+    <div id="view-about" class="page-view">
+      <div class="page-hero">
+        <span class="eyebrow">About Nura Nest Organics</span>
+        <h1>Pure care, from first bath to everyday glow.</h1>
+        <p>We craft organic, cold-processed bath bars and botanical skincare designed to nurture newborn skin and
+          restore daily radiance.</p>
+      </div>
+      <section class="wrap">
+        <div class="story-split">
+          <div class="story-media">
+            <img src="assets/2.jpeg" alt="Nura Nest Organics trio of botanical bars" width="800" height="600"
+              loading="lazy">
+          </div>
+          <div class="story-copy">
+            <span class="eyebrow">Our Philosophy</span>
+            <h2 class="section-title">Crafted slow, cured naturally.</h2>
+            <p>Every Nura Nest bar begins with food-grade botanical oils, soothing calendula, raw honey, mineral sea
+              clays, and activated bamboo charcoal. By avoiding synthetic detergents and curing each batch for four
+              weeks, we preserve natural skin-loving glycerin in every bar.</p>
+            <a class="btn-pill" href="#collection" data-route="collection">Explore Botanicals</a>
+          </div>
+        </div>
+      </section>
+      <section class="promise-band">
+        <div class="wrap">
+          <div class="promise-grid">
+            <div class="promise-item">
+              <h3>First-Bath Safe</h3>
+              <p>Dermatologist-minded gentle cleansing crafted without sulfates, silicones, or synthetic perfumes.</p>
+            </div>
+            <div class="promise-item">
+              <h3>Whole Botanicals</h3>
+              <p>Raw honey, calendula blossoms, mineral sea clay, and activated charcoal sourced responsibly.</p>
+            </div>
+            <div class="promise-item">
+              <h3>Mindful Gifting</h3>
+              <p>Presented in reusable velvet keepsake pouches made for baby showers and everyday wellness.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- CONTACT VIEW -->
+    <div id="view-contact" class="page-view">
+      <div class="page-hero">
+        <span class="eyebrow">Contact Nura Nest Organics</span>
+        <h1>Pure care, tailored to your skin.</h1>
+        <p>Reach out for personalized product advice, gift pouch orders, or batch ingredient questions.</p>
+      </div>
+      <section class="wrap">
+        <div class="contact-grid">
+          <div class="contact-card">
+            <span class="eyebrow">Get in Touch</span>
+            <h2 class="section-title" style="font-size:28px;">We love hearing from our Nest.</h2>
+            <p style="color:var(--mute);margin-top:8px;">Questions about sensitive skin, baby bath routines, or
+              wholesale gifting? Send us a note anytime.</p>
+            <ul class="contact-info-list">
+              <li><strong>Email Care Team</strong><span><a data-store-email href="#"></a></span></li>
+              <li>
+                <strong>WhatsApp &amp; Studio Line</strong>
+                <span>
+                  <span data-store-whatsapp></span> ·
+                  <a data-wa-chat href="#" target="_blank" rel="noopener noreferrer" style="color:var(--olive);font-weight:500;text-decoration:underline;">Chat with us</a>
+                </span>
+              </li>
+              <li><strong>Studio Hours</strong><span>Monday – Saturday, 9:00 AM – 6:00 PM</span></li>
+            </ul>
+          </div>
+          <div class="contact-form-card">
+            <div class="form-notice" id="contact-success" role="status"></div>
+            <div class="form-notice form-notice--error" id="contact-error" role="alert"></div>
+            <form id="contact-form" novalidate>
+              <!-- Hidden honeypot field to block spam bots -->
+              <input type="checkbox" name="botcheck" id="c-botcheck" class="hp-field" tabindex="-1" autocomplete="off">
+
+              <div class="form-field">
+                <label for="c-name">Your Name *</label>
+                <input id="c-name" name="name" type="text" required autocomplete="name">
+                <span class="field-error" id="err-c-name" role="alert"></span>
+              </div>
+              <div class="form-field">
+                <label for="c-phone">Phone Number *</label>
+                <input id="c-phone" name="phone" type="tel" required autocomplete="tel">
+                <span class="field-error" id="err-c-phone" role="alert"></span>
+              </div>
+              <div class="form-field">
+                <label for="c-email">Email Address *</label>
+                <input id="c-email" name="email" type="email" required autocomplete="email">
+                <span class="field-error" id="err-c-email" role="alert"></span>
+              </div>
+              <div class="form-field">
+                <label for="c-subject">Subject *</label>
+                <input id="c-subject" name="subject" type="text" required>
+                <span class="field-error" id="err-c-subject" role="alert"></span>
+              </div>
+              <div class="form-field">
+                <label for="c-msg">How can we help your skin ritual? *</label>
+                <textarea id="c-msg" name="message" required></textarea>
+                <span class="field-error" id="err-c-msg" role="alert"></span>
+              </div>
+              <div class="contact-btn-row">
+                <button type="button" class="btn-pill" id="c-send-wa">Send on WhatsApp</button>
+                <button type="submit" class="btn-pill btn-pill--outline" id="c-send-email">Send by Email</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-wrap">
+          <img src="assets/nura-nest-logo-full.png" alt="Nura Nest Organics" class="footer-logo" width="150"
+            height="150" loading="lazy">
+        </div>
+        <p class="footer-tagline">Pure care, from first bath to everyday glow.</p>
+        <p class="footer-desc">Small-batch, cold-processed botanical soaps and organic skincare crafted gently for
+          babies, sensitive skin, and daily rituals.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop &amp; Care</h4>
+        <ul>
+          <li><a href="#home" data-route="home">Home</a></li>
+          <li><a href="#collection" data-route="collection">All Organics</a></li>
+          <li><a href="#cart" data-route="cart">Your Bag</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Our Nest</h4>
+        <ul>
+          <li><a href="#about" data-route="about">About Us</a></li>
+          <li><a href="#contact" data-route="contact">Contact &amp; Care</a></li>
+          <li><a data-store-email href="#"></a></li>
+          <li>
+            <span>WhatsApp: <span data-store-whatsapp></span></span><br>
+            <a data-wa-chat href="#" target="_blank" rel="noopener noreferrer" style="color:var(--gold-light);text-decoration:underline;">Chat with us</a>
+          </li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Join the Nest</h4>
+        <p style="font-size:14px;color:rgba(246,241,230,0.82);">Receive seasonal batch releases, gentle skin guides, and
+          10% off your first ritual.</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <input id="newsletter-email" name="email" type="email" placeholder="Your email address" required
+            aria-label="Email address">
+          <button type="submit" class="btn-pill btn-pill--gold">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Nura Nest Organics. All rights reserved.</span>
+      <span>Pure care, from first bath to everyday glow.</span>
+    </div>
+  </footer>
+
+  <!-- Slide-out Cart Drawer -->
+  <div id="veil" aria-hidden="true"></div>
+  <aside id="drawer" aria-label="Shopping bag" role="dialog" aria-modal="true">
+    <div class="drawer-head">
+      <h2>Your Bag</h2>
+      <button type="button" class="icon-close-btn" id="close">Close</button>
+    </div>
+    <div class="shipping-meter">
+      <span id="shipping-text"></span>
+      <div class="shipping-track">
+        <div class="shipping-fill" id="shipping-fill"></div>
+      </div>
+    </div>
+    <div id="items"></div>
+    <div class="drawer-foot">
+      <div class="drawer-total"><span>Subtotal</span><span id="sum">PKR 0</span></div>
+      <div class="drawer-actions">
+        <button type="button" class="btn-pill" id="drawer-wa-checkout" data-open-wa-checkout disabled aria-disabled="true">Order on WhatsApp</button>
+        <a class="btn-pill btn-pill--outline" href="#cart" data-route="cart" id="view-full-bag">View Full Bag</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Slide-out Wishlist Drawer -->
+  <div id="wishlist-veil" class="drawer-veil" aria-hidden="true"></div>
+  <aside id="wishlist-drawer" class="side-drawer" aria-label="Saved wishlist" role="dialog" aria-modal="true">
+    <div class="drawer-head">
+      <h2>Saved Rituals</h2>
+      <button type="button" class="icon-close-btn" id="wishlist-close">Close</button>
+    </div>
+    <div id="wishlist-items" style="flex:1;overflow-y:auto;padding:8px 0;"></div>
+    <div class="drawer-foot">
+      <a class="btn-pill btn-pill--outline" href="#collection" data-route="collection" style="width:100%;">Explore All
+        Botanicals</a>
+    </div>
+  </aside>
+
+  <!-- Left Filter Drawer -->
+  <div id="filter-veil" class="drawer-veil" aria-hidden="true"></div>
+  <aside id="filter-drawer" class="side-drawer side-drawer--left" aria-label="Filter products" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="drawer-head">
+      <div>
+        <h2>Filter</h2>
+        <span class="drawer-subcount" id="filter-results-count">8 products</span>
+      </div>
+      <button type="button" class="icon-close-btn" id="filter-close" aria-label="Close filters">Close</button>
+    </div>
+    <div class="filter-drawer-body">
+      <div class="filter-group">
+        <h3 class="filter-group__title">Product Categories</h3>
+        <ul class="filter-check-list" id="filter-categories-list"></ul>
+      </div>
+      <div class="filter-group">
+        <h3 class="filter-group__title">Availability</h3>
+        <ul class="filter-check-list" id="filter-availability-list"></ul>
+      </div>
+      <div class="filter-group">
+        <h3 class="filter-group__title">Price</h3>
+        <div class="price-range-widget">
+          <div class="dual-range">
+            <div class="dual-range__track"><div class="dual-range__fill" id="filter-range-fill"></div></div>
+            <input type="range" id="filter-range-min" min="0" max="4400" step="100" value="0" aria-label="Minimum price slider">
+            <input type="range" id="filter-range-max" min="0" max="4400" step="100" value="4400" aria-label="Maximum price slider">
+          </div>
+          <div class="price-inputs-row">
+            <div class="price-input-box">
+              <label for="filter-input-min">Min (PKR)</label>
+              <input type="number" id="filter-input-min" min="0" max="4400" step="100" value="0">
+            </div>
+            <span class="price-dash">–</span>
+            <div class="price-input-box">
+              <label for="filter-input-max">Max (PKR)</label>
+              <input type="number" id="filter-input-max" min="0" max="4400" step="100" value="4400">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="drawer-foot">
+      <div class="filter-drawer-actions">
+        <button type="button" class="btn-pill btn-pill--outline" id="filter-clear-all">Clear all</button>
+        <button type="button" class="btn-pill" id="filter-apply-close">View Results</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Search Drawer -->
+  <div id="search-veil" class="drawer-veil" aria-hidden="true"></div>
+  <aside id="search-drawer" class="side-drawer" aria-label="Search our site" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="drawer-head">
+      <h2>Search our site</h2>
+      <button type="button" class="icon-close-btn" id="search-close" aria-label="Close search">Close</button>
+    </div>
+    <form class="search-drawer-form" id="search-drawer-form" role="search">
+      <select id="search-cat-select" class="search-cat-select" aria-label="Filter search by category">
+        <option value="All">All Categories</option>
+      </select>
+      <div class="search-input-wrap">
+        <svg class="search-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="search-drawer-input" type="search" placeholder="Search cleansers, honey bars, gift pouches..." autocomplete="off" aria-label="Search products">
+      </div>
+    </form>
+    <div class="search-drawer-body">
+      <div id="search-results-wrap" hidden>
+        <h3 class="search-section-label">Search Results</h3>
+        <div id="search-results-list" class="search-results-list"></div>
+      </div>
+      <div id="search-inspiration-wrap">
+        <h3 class="search-section-label">Need some inspiration?</h3>
+        <div id="search-inspiration-list" class="search-results-list"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div id="qv-veil" class="modal-veil" aria-hidden="true"></div>
+  <div id="quick-view-modal" class="qv-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" aria-hidden="true">
+    <button type="button" class="icon-close-btn qv-close" id="qv-close" aria-label="Close quick view">Close</button>
+    <div class="qv-grid">
+      <div class="qv-media"><img id="qv-img" src="assets/1.jpeg" alt=""></div>
+      <div class="qv-info">
+        <span class="eyebrow" id="qv-cat">Nura Nest Organics</span>
+        <h2 id="qv-title" class="qv-title"></h2>
+        <div id="qv-price" class="pdp-price"></div>
+        <p id="qv-desc" class="pdp-desc"></p>
+        <div id="qv-variant-wrap" style="margin-bottom:14px;">
+          <label for="qv-variant" style="display:block;font-size:13px;font-weight:500;margin-bottom:6px;">Select Option</label>
+          <select id="qv-variant" class="pdp-select"></select>
+        </div>
+        <div class="pdp-actions">
+          <div class="qty-stepper" aria-label="Quantity">
+            <button type="button" id="qv-qty-minus" aria-label="Decrease quantity">−</button>
+            <span id="qv-qty-val">1</span>
+            <button type="button" id="qv-qty-plus" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="card-atc-pill card-atc-pill--lg" id="qv-add-btn">Add to cart</button>
+        </div>
+        <div style="margin-top:16px;">
+          <a id="qv-full-link" href="#product-1" style="font-size:13px;color:var(--olive);text-decoration:underline;">View full product details →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Checkout Modal -->
+  <div id="wa-checkout-veil" class="modal-veil" aria-hidden="true"></div>
+  <div id="wa-checkout-modal" class="qv-modal wa-modal" role="dialog" aria-modal="true" aria-labelledby="wa-checkout-title" aria-hidden="true">
+    <button type="button" class="icon-close-btn qv-close" id="wa-checkout-close" aria-label="Close WhatsApp checkout">Close</button>
+    <span class="eyebrow">WhatsApp Express Order</span>
+    <h2 id="wa-checkout-title" class="qv-title" style="margin-bottom:6px;">Order on WhatsApp</h2>
+    <p style="font-size:14px;color:var(--mute);margin-bottom:18px;">Enter your delivery details below to send your order directly to our care team on WhatsApp.</p>
+
+    <div id="wa-order-confirmation" class="form-notice" role="status" hidden>
+      <strong>Thank you, your order was sent!</strong>
+      <p id="wa-order-ref-note" style="margin-top:4px;font-size:13px;"></p>
+    </div>
+
+    <form id="wa-checkout-form" novalidate>
+      <div class="wa-form-grid">
+        <div class="form-field">
+          <label for="wa-name">Full Name *</label>
+          <input id="wa-name" name="fullName" type="text" required autocomplete="name">
+          <span class="field-error" id="err-wa-name" role="alert"></span>
+        </div>
+        <div class="form-field">
+          <label for="wa-phone">Phone Number *</label>
+          <input id="wa-phone" name="phone" type="tel" required autocomplete="tel" placeholder="e.g. 03001234567">
+          <span class="field-error" id="err-wa-phone" role="alert"></span>
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="wa-city">City *</label>
+        <input id="wa-city" name="city" type="text" required autocomplete="address-level2">
+        <span class="field-error" id="err-wa-city" role="alert"></span>
+      </div>
+      <div class="form-field">
+        <label for="wa-address">Full Address *</label>
+        <textarea id="wa-address" name="address" required autocomplete="street-address" style="min-height:76px;"></textarea>
+        <span class="field-error" id="err-wa-address" role="alert"></span>
+      </div>
+      <div class="form-field">
+        <label for="wa-notes">Delivery Notes (Optional)</label>
+        <input id="wa-notes" name="notes" type="text" placeholder="Gift note or landmark...">
+      </div>
+      <div class="wa-summary-box" id="wa-checkout-summary"></div>
+      <button type="submit" class="btn-pill" id="wa-submit-order" style="width:100%;">Confirm &amp; Order on WhatsApp</button>
+    </form>
+  </div>
+
+  <!-- Floating WhatsApp Chat Button -->
+  <a
+    id="wa-float-btn"
+    data-wa-chat
+    href="#"
+    class="wa-float-btn"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with us on WhatsApp"
+    title="Chat with us on WhatsApp"
+  >
+    <svg width="26" height="26" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.31.61 4.56 1.76 6.53L3.1 28.9l6.54-1.71A12.92 12.92 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.62c-2.06 0-4.08-.56-5.84-1.61l-.42-.25-3.88 1.02 1.04-3.78-.27-.44A10.56 10.56 0 0 1 5.38 16C5.38 10.14 10.14 5.38 16 5.38S26.62 10.14 26.62 16 21.86 26.62 16 26.62zm5.82-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1.01 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/>
+    </svg>
+  </a>
+
+  <!-- Back To Top Button -->
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <div id="nura-toast" class="nura-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // STORE SETTINGS — Single source of truth for store contact & checkout info
+    // Replace placeholders before deploying live.
+    // =========================================================================
+    const STORE_SETTINGS = {
+      storeName: "Nura Nest Organics",
+      whatsappNumber: "923177938074", // Digits only with country code (e.g. 923177938074)
+      storeEmail: "windowpc60@gmail.com",
+      web3formsAccessKey: "[YOUR_WEB3FORMS_ACCESS_KEY]", // Get free key at https://web3forms.com
+      freeShippingThreshold: 5000,
+      shippingFlatRate: 250,
+      defaultGreeting: "Hello Nura Nest Organics! I would like to ask about your botanical skincare."
+    };
+
+    const PRODUCTS = [
+      {
+        id: 1,
+        title: "Activated Charcoal Detox Bar",
+        category: "Detox Care",
+        badge: "Bestseller",
+        price: 1800,
+        compareAtPrice: 2200,
+        inStock: true,
+        popularity: 98,
+        createdAt: "2026-01-12",
+        img: "assets/1.jpeg",
+        gallery: ["assets/1.jpeg", "assets/6.jpeg", "assets/9.jpeg"],
+        variants: [{ label: "120g Standard Bar", price: 1800 }, { label: "2x Twin Pack", price: 3200 }],
+        desc: "A silky, non-drying bamboo charcoal bar blended with cold-pressed olive oil and shea butter to gently draw out impurities while keeping skin balanced.",
+        ingredients: "Saponified olive oil, coconut oil, activated bamboo charcoal, organic shea butter, vitamin E."
+      },
+      {
+        id: 2,
+        title: "Golden Honey & Calendula Bar",
+        category: "First Bath",
+        badge: "First Bath",
+        price: 1600,
+        compareAtPrice: null,
+        inStock: true,
+        popularity: 95,
+        createdAt: "2026-02-05",
+        img: "assets/5.jpeg",
+        gallery: ["assets/5.jpeg", "assets/7.jpeg", "assets/11.jpeg"],
+        variants: [{ label: "110g Rectangular Bar", price: 1600 }, { label: "110g Oval Botanical Bar", price: 1700 }],
+        desc: "Embossed botanical cleansing bar infused with raw wildflower honey and calendula petals to calm sensitive, dry, and delicate baby skin.",
+        ingredients: "Extra-virgin olive oil, raw wildflower honey, calendula infusion, sweet almond oil, chamomile."
+      },
+      {
+        id: 3,
+        title: "Ocean Clay & Sea Shell Duo",
+        category: "Mineral Bath",
+        badge: "New",
+        price: 2000,
+        compareAtPrice: 2400,
+        inStock: true,
+        popularity: 88,
+        createdAt: "2026-03-18",
+        img: "assets/14.jpeg",
+        gallery: ["assets/14.jpeg", "assets/10.jpeg", "assets/13.jpeg", "assets/16.jpeg"],
+        variants: [{ label: "130g Sculpted Bar", price: 2000 }, { label: "Bar + Mini Shells Set", price: 2600 }],
+        desc: "Two-tone coastal mineral bar pairing creamy blue kaolin clay with soothing rosewater glycerin and handcrafted botanical sea shells.",
+        ingredients: "Blue kaolin clay, vegetable glycerin, rose hydrosol, coconut milk, jojoba esters."
+      },
+      {
+        id: 4,
+        title: "Signature Velvet Gift Pouch",
+        category: "Gift Sets",
+        badge: "Gift Set",
+        price: 3600,
+        compareAtPrice: 4200,
+        inStock: true,
+        popularity: 92,
+        createdAt: "2026-02-22",
+        img: "assets/8.jpeg",
+        gallery: ["assets/8.jpeg", "assets/9.jpeg", "assets/4.jpeg"],
+        variants: [{ label: "Charcoal + Coastal Duo", price: 3600 }, { label: "Charcoal Edition Pouch", price: 2800 }],
+        desc: "Our signature burgundy velvet keepsake pouch paired with two full-size handcrafted bars—thoughtfully curated for baby showers and wellness gifting.",
+        ingredients: "Includes 2 full-size cold-processed bars in a reusable ribbon velvet pouch."
+      },
+      {
+        id: 5,
+        title: "Botanical Trio Discovery Set",
+        category: "Gift Sets",
+        badge: "Value Set",
+        price: 4400,
+        compareAtPrice: 5200,
+        inStock: true,
+        popularity: 85,
+        createdAt: "2026-01-25",
+        img: "assets/3.jpeg",
+        gallery: ["assets/3.jpeg", "assets/2.jpeg", "assets/4.jpeg"],
+        variants: [{ label: "3 Full-Size Bars", price: 4400 }],
+        desc: "Experience every facet of Nura Nest Organics with our Activated Charcoal, Golden Honey Calendula, and Ocean Clay Sea Shell bars.",
+        ingredients: "Full trio of our cold-processed botanical soap formulations."
+      },
+      {
+        id: 6,
+        title: "Golden Olive & Turmeric Oval Bar",
+        category: "Daily Glow",
+        badge: "",
+        price: 1700,
+        compareAtPrice: null,
+        inStock: true,
+        popularity: 78,
+        createdAt: "2026-03-02",
+        img: "assets/7.jpeg",
+        gallery: ["assets/7.jpeg", "assets/5.jpeg", "assets/11.jpeg"],
+        variants: [{ label: "115g Embossed Oval", price: 1700 }],
+        desc: "Brightening daily ritual bar enriched with organic olive oil and gentle turmeric root extract for an even, radiant glow.",
+        ingredients: "Cold-pressed olive oil, turmeric extract, raw honey, oat milk, shea butter."
+      },
+      {
+        id: 7,
+        title: "Rose Quartz & Sea Salt Bar",
+        category: "Mineral Bath",
+        badge: "",
+        price: 1900,
+        compareAtPrice: null,
+        inStock: false,
+        popularity: 74,
+        createdAt: "2025-12-15",
+        img: "assets/15.jpeg",
+        gallery: ["assets/15.jpeg", "assets/17.jpeg", "assets/19.jpeg", "assets/20.jpeg"],
+        variants: [{ label: "125g Artisan Bar", price: 1900 }],
+        desc: "Soft pink mineral clay and fine sea salt gently buff away dullness while leaving behind a dewy, hydrated finish.",
+        ingredients: "French rose clay, fine sea salt, sweet almond oil, botanical glycerin."
+      },
+      {
+        id: 8,
+        title: "Charcoal & Honey Balance Duo",
+        category: "Daily Glow",
+        badge: "Save",
+        price: 3200,
+        compareAtPrice: 3600,
+        inStock: true,
+        popularity: 90,
+        createdAt: "2026-03-28",
+        img: "assets/6.jpeg",
+        gallery: ["assets/6.jpeg", "assets/1.jpeg", "assets/5.jpeg"],
+        variants: [{ label: "2 Full-Size Bars", price: 3200 }],
+        desc: "Our morning-and-evening skin pairing: clarify pores with Activated Charcoal and replenish moisture with Golden Honey & Calendula.",
+        ingredients: "Activated Charcoal Bar + Golden Honey & Calendula Bar."
+      }
+    ];
+
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+    // Utilities (Map-based fetchCache, debounce, RAF throttle, focus trap, money)
+    let activeTrapCleanup = null;
+    const FOCUSABLE_SEL = 'a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+
+    const NuraUtils = {
+      fetchCache: new Map(),
+      debounce(fn, wait = 300) {
+        let t = null;
+        return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), wait); };
+      },
+      throttle(cb) {
+        let rafId = null;
+        return (...args) => {
+          if (rafId === null) {
+            rafId = requestAnimationFrame(() => { cb(...args); rafId = null; });
+          }
+        };
+      },
+      trapFocus(container) {
+        if (activeTrapCleanup) activeTrapCleanup();
+        if (!container) return;
+        const getFocusables = () => $$(FOCUSABLE_SEL, container).filter((el) => el.offsetParent !== null);
+        const list = getFocusables();
+        if (list.length) list[0].focus();
+        function onKey(e) {
+          if (e.key !== "Tab") return;
+          const items = getFocusables();
+          if (!items.length) return;
+          const first = items[0], last = items[items.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+        container.addEventListener("keydown", onKey);
+        activeTrapCleanup = () => { container.removeEventListener("keydown", onKey); activeTrapCleanup = null; };
+      },
+      releaseFocus(restoreEl) {
+        if (activeTrapCleanup) activeTrapCleanup();
+        if (restoreEl && typeof restoreEl.focus === "function") restoreEl.focus();
+      },
+      escapeHTML(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      },
+      money: (n) => "PKR " + Math.round(Number(n || 0)).toLocaleString("en-PK")
+    };
+
+    // Event Bus (`cart:update`, `variant:selected`, `dialog:open`, `wishlist:update`, `toast:show`)
+    const NuraEvents = {
+      emit(name, detail = {}) { document.dispatchEvent(new CustomEvent(name, { bubbles: true, detail })); },
+      on(name, fn) { document.addEventListener(name, fn); }
+    };
+
+    const money = NuraUtils.money;
+    const VIEW_KEY = "nura_nest_view";
+    const SORT_KEY = "nura_nest_sort";
+    const COMPARE_KEY = "nura_nest_compare";
+    const PRICE_CAP = Math.max(...PRODUCTS.map((p) => p.price));
+
+    let cart = JSON.parse(localStorage.getItem("nura_nest_cart") || "[]").map((i) => ({
+      ...i,
+      price: i.price < 200 ? i.price * 100 : i.price
+    }));
+    let wishlist = JSON.parse(localStorage.getItem("nura_nest_wishlist") || "[]").map((w) => ({
+      ...w,
+      price: w.price < 200 ? w.price * 100 : w.price
+    }));
+    let compareIds = JSON.parse(localStorage.getItem(COMPARE_KEY) || "[]");
+    let filterState = { categories: new Set(), availability: new Set(), minPrice: 0, maxPrice: PRICE_CAP };
+    let activeSort = localStorage.getItem(SORT_KEY) || "featured";
+    let activeView = localStorage.getItem(VIEW_KEY) || (window.innerWidth <= 640 ? "2" : "4");
+    let activeProductId = 1;
+    let activeQvProduct = null;
+    let qvQty = 1;
+    let lastFocusedEl = null;
+
+    // RAF-throttled sticky header & back-to-top
+    window.addEventListener("scroll", NuraUtils.throttle(() => {
+      $(".site-header").classList.toggle("scrolled", window.scrollY > 12);
+      const btt = $("#back-to-top");
+      if (btt) btt.classList.toggle("is-visible", window.scrollY > 360);
+    }), { passive: true });
+    $("#back-to-top").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // Scroll reveal IntersectionObserver
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in", "is-visible");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    function observeReveals() { $$(".reveal").forEach((el) => io.observe(el)); }
+
+    // Toast listener
+    let toastTimer = null;
+    NuraEvents.on("toast:show", (e) => {
+      const toast = $("#nura-toast");
+      if (!toast) return;
+      toast.textContent = e.detail.message;
+      toast.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2600);
+    });
+
+    // Coordinated Dialogs & Modals with Focus Trapping via `dialog:open`
+    const DIALOGS = {
+      cart: { cls: "open", sel: "#drawer" },
+      wishlist: { cls: "wishlist-open", sel: "#wishlist-drawer" },
+      "mobile-nav": { cls: "nav-open", sel: ".mobile-nav-drawer" },
+      filter: { cls: "filter-open", sel: "#filter-drawer" },
+      search: { cls: "search-open", sel: "#search-drawer" },
+      "quick-view": { cls: "qv-open", sel: "#quick-view-modal" },
+      "wa-checkout": { cls: "wa-open", sel: "#wa-checkout-modal" }
+    };
+
+    function closeAllDialogs() {
+      Object.values(DIALOGS).forEach(({ cls, sel }) => {
+        document.body.classList.remove(cls);
+        const el = $(sel);
+        if (el) el.setAttribute("aria-hidden", "true");
+      });
+      $("#mobile-menu-open").setAttribute("aria-expanded", "false");
+      if ($("#filter-open")) $("#filter-open").setAttribute("aria-expanded", "false");
+      NuraUtils.releaseFocus(lastFocusedEl);
+      lastFocusedEl = null;
+    }
+
+    NuraEvents.on("dialog:open", (e) => {
+      const { dialogId, opener } = e.detail;
+      const entry = DIALOGS[dialogId];
+      if (!entry) { closeAllDialogs(); return; }
+      closeAllDialogs();
+      lastFocusedEl = opener || document.activeElement;
+      document.body.classList.add(entry.cls);
+      const container = $(entry.sel);
+      if (container) {
+        container.setAttribute("aria-hidden", "false");
+        NuraUtils.trapFocus(container);
+      }
+      if (dialogId === "mobile-nav") $("#mobile-menu-open").setAttribute("aria-expanded", "true");
+      if (dialogId === "filter" && $("#filter-open")) $("#filter-open").setAttribute("aria-expanded", "true");
+      if (dialogId === "search") setTimeout(() => $("#search-drawer-input").focus(), 60);
+    });
+
+    function priceRangeLabel(p) {
+      const prices = p.variants.map((v) => v.price);
+      const min = Math.min(...prices), max = Math.max(...prices);
+      return min !== max ? `${money(min)} – ${money(max)}` : money(min);
+    }
+
+    function cardHTML(p) {
+      const isSaved = wishlist.some((w) => w.id === p.id);
+      const isCompared = compareIds.includes(p.id);
+      const discountPct = p.compareAtPrice ? Math.round(((p.compareAtPrice - p.price) / p.compareAtPrice) * 100) : 0;
+      const badgeLabel = discountPct > 0 ? `Save ${discountPct}%` : p.badge;
+
+      return `
+        <article class="product-card reveal" data-product-id="${p.id}">
+          <div class="product-card__media">
+            <a href="#product-${p.id}" data-product="${p.id}">
+              <img src="${p.img}" alt="${p.title}" width="600" height="600" loading="lazy">
+            </a>
+
+            <div class="product-card__top-left">
+              <button type="button" class="card-icon-btn compare-btn ${isCompared ? "is-compared" : ""}" data-compare-toggle="${p.id}" aria-label="Compare ${p.title}" aria-pressed="${isCompared}" title="Compare">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line>
+                  <polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line>
+                </svg>
+              </button>
+              <button type="button" class="card-icon-btn wishlist-heart ${isSaved ? "is-saved" : ""}" data-wishlist-toggle="${p.id}" aria-label="Save ${p.title} to wishlist" aria-pressed="${isSaved}" title="Save to wishlist">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
+            </div>
+
+            ${badgeLabel ? `<span class="product-card__badge">${badgeLabel}</span>` : ""}
+
+            <div class="product-card__actions-bar">
+              <button type="button" class="card-qv-btn" data-quick-view="${p.id}" aria-label="Quick view ${p.title}" title="Quick view">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+              ${p.inStock ? `
+                <div class="card-qty-wrap">
+                  <div class="card-qty-stepper" aria-label="Quantity">
+                    <button type="button" data-card-qty="-1" aria-label="Decrease quantity">−</button>
+                    <span data-card-qty-val>1</span>
+                    <button type="button" data-card-qty="1" aria-label="Increase quantity">+</button>
+                  </div>
+                  <button type="button" class="card-atc-pill" data-add="${p.id}" data-card-add>Add to cart</button>
+                </div>
+              ` : `<button type="button" class="card-atc-pill" disabled>Sold out</button>`}
+            </div>
+          </div>
+
+          <div class="product-card__body">
+            <span class="product-card__cat">${p.category}${!p.inStock ? " · Out of stock" : ""}</span>
+            <h3 class="product-card__title"><a href="#product-${p.id}" data-product="${p.id}">${p.title}</a></h3>
+            <div class="product-card__price">
+              <span>${priceRangeLabel(p)}</span>
+              ${p.compareAtPrice ? `<s class="product-card__compare">${money(p.compareAtPrice)}</s>` : ""}
+            </div>
+            <p class="product-card__excerpt">${p.desc}</p>
+          </div>
+
+          <div class="product-card__list-actions">
+            <button type="button" class="btn-pill btn-pill--outline" data-quick-view="${p.id}">Quick view</button>
+            ${p.inStock
+              ? `<button type="button" class="card-atc-pill" data-add="${p.id}">Quick add</button>`
+              : `<button type="button" class="card-atc-pill" disabled>Sold out</button>`}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHome() {
+      $("#home-grid").innerHTML = PRODUCTS.slice(0, 8).map(cardHTML).join("");
+      observeReveals();
+    }
+
+    function renderSecondaryCats() {
+      const cats = ["All", ...new Set(PRODUCTS.map((p) => p.category))];
+      const singleActive = filterState.categories.size === 1 ? Array.from(filterState.categories)[0] : (filterState.categories.size === 0 ? "All" : "");
+      $("#secondary-cat-inner").innerHTML = cats.map((c) => `
+        <button type="button" class="${c === singleActive ? "active" : ""}" data-sec-cat="${c}">${c === "All" ? "All Botanicals" : c}</button>
+      `).join("");
+    }
+
+    function applyViewLayout(view, animate = false) {
+      activeView = ["list", "1", "2", "3", "4", "5", "6"].includes(view) ? view : "4";
+      try { localStorage.setItem(VIEW_KEY, activeView); } catch {}
+      const grid = $("#collection-grid");
+      const update = () => {
+        grid.dataset.viewGrid = activeView;
+        $$(".view-btn").forEach((b) => {
+          const on = b.dataset.view === activeView;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", String(on));
+        });
+      };
+      if (!animate) { update(); return; }
+      grid.classList.add("is-transitioning");
+      setTimeout(() => { update(); grid.classList.remove("is-transitioning"); observeReveals(); }, 160);
+    }
+
+    function getFilteredProducts() {
+      return PRODUCTS.filter((p) => {
+        if (filterState.categories.size && !filterState.categories.has(p.category)) return false;
+        if (filterState.availability.size) {
+          const wantIn = filterState.availability.has("in-stock");
+          const wantOut = filterState.availability.has("out-of-stock");
+          if (wantIn && !wantOut && !p.inStock) return false;
+          if (wantOut && !wantIn && p.inStock) return false;
+        }
+        if (p.price < filterState.minPrice || p.price > filterState.maxPrice) return false;
+        return true;
+      });
+    }
+
+    function sortProducts(list) {
+      const arr = [...list];
+      switch (activeSort) {
+        case "best-selling":
+        case "most-relevant":
+          return arr.sort((a, b) => b.popularity - a.popularity);
+        case "title-asc":
+          return arr.sort((a, b) => a.title.localeCompare(b.title));
+        case "title-desc":
+          return arr.sort((a, b) => b.title.localeCompare(a.title));
+        case "price-asc":
+          return arr.sort((a, b) => a.price - b.price);
+        case "price-desc":
+          return arr.sort((a, b) => b.price - a.price);
+        case "date-asc":
+          return arr.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+        case "date-desc":
+          return arr.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+        default:
+          return arr.sort((a, b) => a.id - b.id);
+      }
+    }
+
+    function renderFilterControls() {
+      const catCounts = {};
+      PRODUCTS.forEach((p) => { catCounts[p.category] = (catCounts[p.category] || 0) + 1; });
+      $("#filter-categories-list").innerHTML = Object.entries(catCounts).map(([cat, count]) => `
+        <li>
+          <label class="filter-check-label">
+            <input type="checkbox" data-filter-cat="${cat}" ${filterState.categories.has(cat) ? "checked" : ""}>
+            <span>${cat}</span>
+            <span class="filter-count">(${count})</span>
+          </label>
+        </li>
+      `).join("");
+
+      const inCount = PRODUCTS.filter((p) => p.inStock).length;
+      const outCount = PRODUCTS.length - inCount;
+      $("#filter-availability-list").innerHTML = `
+        <li>
+          <label class="filter-check-label">
+            <input type="checkbox" data-filter-avail="in-stock" ${filterState.availability.has("in-stock") ? "checked" : ""}>
+            <span>In stock</span>
+            <span class="filter-count">(${inCount})</span>
+          </label>
+        </li>
+        <li>
+          <label class="filter-check-label">
+            <input type="checkbox" data-filter-avail="out-of-stock" ${filterState.availability.has("out-of-stock") ? "checked" : ""}>
+            <span>Out of stock</span>
+            <span class="filter-count">(${outCount})</span>
+          </label>
+        </li>
+      `;
+
+      syncPriceUI();
+    }
+
+    function syncPriceUI() {
+      const rMin = $("#filter-range-min"), rMax = $("#filter-range-max");
+      const iMin = $("#filter-input-min"), iMax = $("#filter-input-max");
+      const fill = $("#filter-range-fill");
+      [rMin, rMax, iMin, iMax].forEach((el) => { el.max = PRICE_CAP; });
+      rMin.value = iMin.value = filterState.minPrice;
+      rMax.value = iMax.value = filterState.maxPrice;
+      const l = (filterState.minPrice / PRICE_CAP) * 100;
+      const r = (filterState.maxPrice / PRICE_CAP) * 100;
+      fill.style.left = `${l}%`;
+      fill.style.width = `${Math.max(0, r - l)}%`;
+    }
+
+    function renderCollection(animate = false) {
+      renderSecondaryCats();
+      renderFilterControls();
+      const filtered = sortProducts(getFilteredProducts());
+      const countText = `${filtered.length} product${filtered.length === 1 ? "" : "s"}`;
+      $("#toolbar-results-count").textContent = countText;
+      $("#filter-results-count").textContent = countText;
+
+      const bcTitle = filterState.categories.size === 1 ? Array.from(filterState.categories)[0] : "All Botanicals";
+      $("#collection-breadcrumb-title").textContent = bcTitle;
+
+      const grid = $("#collection-grid");
+      const paint = () => {
+        grid.innerHTML = filtered.length
+          ? filtered.map(cardHTML).join("")
+          : `<p style="grid-column:1/-1;text-align:center;color:var(--mute);padding:44px 0;">No botanical products match your current filters.</p>`;
+        applyViewLayout(activeView, false);
+        observeReveals();
+      };
+
+      if (!animate) { paint(); return; }
+      grid.classList.add("is-transitioning");
+      setTimeout(() => { paint(); grid.classList.remove("is-transitioning"); }, 180);
+    }
+
+    // Product Detail Page + "You may also like" Slider
+    function renderProduct(id) {
+      const p = PRODUCTS.find((x) => x.id === Number(id)) || PRODUCTS[0];
+      activeProductId = p.id;
+      const isSaved = wishlist.some((w) => w.id === p.id);
+      $("#pdp-container").innerHTML = `
+        <div class="pdp-gallery">
+          <div class="pdp-main-img"><img id="pdp-main-img" src="${p.gallery[0]}" alt="${p.title}"></div>
+          <div class="pdp-thumbs">
+            ${p.gallery.map((src, i) => `
+              <button type="button" class="pdp-thumb ${i === 0 ? "active" : ""}" data-thumb="${src}">
+                <img src="${src}" alt="${p.title} view ${i + 1}">
+              </button>
+            `).join("")}
+          </div>
+        </div>
+        <div>
+          <span class="eyebrow">${p.category}</span>
+          <h1 class="pdp-title">${p.title}</h1>
+          <div class="pdp-price" id="pdp-price">${money(p.variants[0].price)}</div>
+          <p class="pdp-desc">${p.desc}</p>
+          <label for="pdp-variant" style="display:block;font-size:13px;font-weight:500;margin-bottom:6px;">Select Size / Set</label>
+          <select id="pdp-variant" class="pdp-select">
+            ${p.variants.map((v, i) => `<option value="${i}" data-price="${v.price}">${v.label} – ${money(v.price)}</option>`).join("")}
+          </select>
+          <div class="pdp-actions">
+            <div class="qty-stepper">
+              <button type="button" id="pdp-minus" aria-label="Decrease quantity">−</button>
+              <span id="pdp-qty">1</span>
+              <button type="button" id="pdp-plus" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" class="btn-pill" id="pdp-add" data-add="${p.id}" data-use-pdp="true" ${!p.inStock ? "disabled" : ""}>${p.inStock ? "Add to Bag" : "Sold out"}</button>
+            <button type="button" class="icon-close-btn ${isSaved ? "is-saved" : ""}" data-wishlist-toggle="${p.id}">♡ Save</button>
+          </div>
+          <div class="pdp-accordions">
+            <details open><summary>Key Botanical Ingredients</summary><p>${p.ingredients}</p></details>
+            <details><summary>Ritual &amp; How to Use</summary><p>Work into a creamy lather between damp hands or with a soft natural cloth. Gently massage onto skin and rinse with warm water.</p></details>
+            <details><summary>Gentle Care Promise</summary><p>Dermatologist-tested, cruelty-free, and safe from baby's first bath to everyday adult glow.</p></details>
+          </div>
+        </div>
+      `;
+
+      const sel = $("#pdp-variant");
+      if (sel) {
+        sel.addEventListener("change", () => {
+          NuraEvents.emit("variant:selected", { variant: p.variants[Number(sel.value)] });
+        });
+      }
+
+      const recs = PRODUCTS.filter((x) => x.id !== p.id);
+      $("#rec-slider-track").innerHTML = recs.map((r) => `<div class="rec-slider-item">${cardHTML(r)}</div>`).join("");
+      $("#rec-slider-track").scrollLeft = 0;
+      syncSliderArrows();
+      observeReveals();
+    }
+
+    // "You may also like" Slider Logic (drag momentum, touch, shift+wheel, arrows)
+    const sliderTrack = $("#rec-slider-track");
+    const recPrev = $("#rec-prev");
+    const recNext = $("#rec-next");
+
+    function syncSliderArrows() {
+      if (!sliderTrack || !recPrev || !recNext) return;
+      recPrev.disabled = sliderTrack.scrollLeft <= 2;
+      recNext.disabled = sliderTrack.scrollLeft + sliderTrack.clientWidth >= sliderTrack.scrollWidth - 2;
+    }
+
+    function stepRecSlider(dir) {
+      const card = $(".rec-slider-item", sliderTrack);
+      const step = card ? card.getBoundingClientRect().width + 20 : sliderTrack.clientWidth * 0.75;
+      sliderTrack.scrollBy({ left: dir * step, behavior: "smooth" });
+    }
+
+    recPrev.addEventListener("click", () => stepRecSlider(-1));
+    recNext.addEventListener("click", () => stepRecSlider(1));
+    sliderTrack.addEventListener("scroll", NuraUtils.throttle(syncSliderArrows), { passive: true });
+    window.addEventListener("resize", NuraUtils.throttle(syncSliderArrows), { passive: true });
+    sliderTrack.addEventListener("wheel", (e) => {
+      if (!e.shiftKey) return;
+      e.preventDefault();
+      sliderTrack.scrollLeft += e.deltaY;
+    }, { passive: false });
+
+    let dragDown = false, dragStartX = 0, dragStartScroll = 0, dragVel = 0, dragLastX = 0, dragRaf = null;
+    sliderTrack.addEventListener("mousedown", (e) => {
+      if (e.target.closest("button, a")) return;
+      dragDown = true;
+      cancelAnimationFrame(dragRaf);
+      sliderTrack.classList.add("is-dragging");
+      dragStartX = dragLastX = e.pageX;
+      dragStartScroll = sliderTrack.scrollLeft;
+      dragVel = 0;
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!dragDown) return;
+      dragVel = e.pageX - dragLastX;
+      dragLastX = e.pageX;
+      sliderTrack.scrollLeft = dragStartScroll - (e.pageX - dragStartX);
+    });
+    window.addEventListener("mouseup", () => {
+      if (!dragDown) return;
+      dragDown = false;
+      sliderTrack.classList.remove("is-dragging");
+      let v = dragVel * 1.4;
+      const glide = () => {
+        if (Math.abs(v) < 0.5) return;
+        sliderTrack.scrollLeft -= v;
+        v *= 0.92;
+        dragRaf = requestAnimationFrame(glide);
+      };
+      glide();
+    });
+
+    // Quick View Modal
+    function openQuickView(id, trigger) {
+      const p = PRODUCTS.find((x) => x.id === Number(id));
+      if (!p) return;
+      activeQvProduct = p;
+      qvQty = 1;
+      $("#qv-img").src = p.img;
+      $("#qv-img").alt = p.title;
+      $("#qv-cat").textContent = p.category;
+      $("#qv-title").textContent = p.title;
+      $("#qv-price").textContent = money(p.variants[0].price);
+      $("#qv-desc").textContent = p.desc;
+      $("#qv-qty-val").textContent = "1";
+      $("#qv-full-link").href = `#product-${p.id}`;
+      $("#qv-full-link").dataset.product = p.id;
+      const sel = $("#qv-variant");
+      sel.innerHTML = p.variants.map((v, i) => `<option value="${i}">${v.label} – ${money(v.price)}</option>`).join("");
+      $("#qv-add-btn").disabled = !p.inStock;
+      $("#qv-add-btn").textContent = p.inStock ? "Add to cart" : "Sold out";
+      NuraEvents.emit("dialog:open", { dialogId: "quick-view", opener: trigger });
+    }
+
+    $("#qv-variant").addEventListener("change", (e) => {
+      if (!activeQvProduct) return;
+      const v = activeQvProduct.variants[Number(e.target.value)];
+      if (v) $("#qv-price").textContent = money(v.price);
+    });
+    $("#qv-qty-minus").addEventListener("click", () => { qvQty = Math.max(1, qvQty - 1); $("#qv-qty-val").textContent = String(qvQty); });
+    $("#qv-qty-plus").addEventListener("click", () => { qvQty += 1; $("#qv-qty-val").textContent = String(qvQty); });
+    $("#qv-add-btn").addEventListener("click", () => {
+      if (!activeQvProduct || !activeQvProduct.inStock) return;
+      const v = activeQvProduct.variants[Number($("#qv-variant").value || 0)];
+      addToCart(activeQvProduct, v, qvQty);
+    });
+
+    // Search Drawer (debounced 300ms + fetchCache)
+    function initSearchDrawer() {
+      const cats = ["All", ...new Set(PRODUCTS.map((p) => p.category))];
+      $("#search-cat-select").innerHTML = cats.map((c) => `<option value="${c}">${c === "All" ? "All Categories" : c}</option>`).join("");
+      $("#search-inspiration-list").innerHTML = PRODUCTS.slice(0, 4).map((p) => `
+        <a href="#product-${p.id}" data-product="${p.id}" class="search-result-row">
+          <img src="${p.img}" alt="${p.title}" width="56" height="56" loading="lazy">
+          <div><div class="drawer-row__title">${p.title}</div><div class="drawer-row__meta">${money(p.price)}</div></div>
+        </a>
+      `).join("");
+    }
+
+    function runSearch() {
+      const q = $("#search-drawer-input").value.trim().toLowerCase();
+      const cat = $("#search-cat-select").value;
+      const resWrap = $("#search-results-wrap"), inspWrap = $("#search-inspiration-wrap"), listEl = $("#search-results-list");
+      if (!q) { resWrap.hidden = true; inspWrap.hidden = false; return; }
+      resWrap.hidden = false; inspWrap.hidden = true;
+
+      const cacheKey = `${cat}::${q}`;
+      let matches;
+      if (NuraUtils.fetchCache.has(cacheKey)) {
+        matches = NuraUtils.fetchCache.get(cacheKey);
+      } else {
+        matches = PRODUCTS.filter((p) => {
+          if (cat !== "All" && p.category !== cat) return false;
+          return p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        });
+        NuraUtils.fetchCache.set(cacheKey, matches);
+      }
+
+      listEl.innerHTML = matches.length
+        ? matches.map((p) => `
+          <a href="#product-${p.id}" data-product="${p.id}" class="search-result-row">
+            <img src="${NuraUtils.escapeHTML(p.img)}" alt="${NuraUtils.escapeHTML(p.title)}" width="56" height="56">
+            <div><div class="drawer-row__title">${NuraUtils.escapeHTML(p.title)}</div><div class="drawer-row__meta">${money(p.price)}</div></div>
+          </a>
+        `).join("")
+        : `<p style="color:var(--mute);padding:20px 0;">No botanical products found for "${NuraUtils.escapeHTML($("#search-drawer-input").value.trim())}".</p>`;
+    }
+    $("#search-drawer-input").addEventListener("input", NuraUtils.debounce(runSearch, 300));
+    $("#search-cat-select").addEventListener("change", runSearch);
+
+    // Cart Helper & Event Listeners
+    function addToCart(p, variantObj, qty = 1) {
+      const existing = cart.find((c) => c.id === p.id && c.variant === variantObj.label);
+      if (existing) existing.qty += qty;
+      else cart.push({ id: p.id, title: p.title, price: variantObj.price, img: p.img, variant: variantObj.label, qty });
+      NuraEvents.emit("cart:update", { source: "add" });
+    }
+
+    NuraEvents.on("variant:selected", (e) => {
+      const priceEl = $("#pdp-price");
+      if (priceEl && e.detail.variant) priceEl.textContent = money(e.detail.variant.price);
+    });
+
+    NuraEvents.on("wishlist:update", () => {
+      localStorage.setItem("nura_nest_wishlist", JSON.stringify(wishlist));
+      $("#wishlist-count").textContent = wishlist.length;
+      const ids = new Set(wishlist.map((w) => w.id));
+      $$("[data-wishlist-toggle]").forEach((btn) => {
+        const active = ids.has(Number(btn.dataset.wishlistToggle));
+        btn.classList.toggle("is-saved", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+      $("#wishlist-items").innerHTML = wishlist.length
+        ? wishlist.map((p) => `
+          <div class="drawer-row">
+            <img src="${NuraUtils.escapeHTML(p.img)}" alt="${NuraUtils.escapeHTML(p.title)}">
+            <div>
+              <a href="#product-${p.id}" data-product="${p.id}" class="drawer-row__title">${NuraUtils.escapeHTML(p.title)}</a>
+              <div class="drawer-row__meta">${money(p.price)}</div>
+              <button type="button" class="btn-pill btn-pill--outline" style="min-height:36px;padding:6px 14px;font-size:12px;" data-add="${p.id}">Add to bag</button>
+            </div>
+            <div style="text-align:right;"><button type="button" class="drawer-remove" data-wishlist-toggle="${p.id}">Remove</button></div>
+          </div>
+        `).join("")
+        : `<p style="color:var(--mute);padding:24px 0;text-align:center;">No saved favorites yet. Tap the heart on any botanical bar to save it here.</p>`;
+    });
+
+    NuraEvents.on("cart:update", (e) => {
+      localStorage.setItem("nura_nest_cart", JSON.stringify(cart));
+      const count = cart.reduce((a, i) => a + i.qty, 0);
+      const subtotal = cart.reduce((a, i) => a + i.price * i.qty, 0);
+      $("#count").textContent = count;
+      $("#sum").textContent = money(subtotal);
+
+      $$("[data-open-wa-checkout]").forEach((btn) => {
+        const empty = cart.length === 0;
+        btn.disabled = empty;
+        btn.setAttribute("aria-disabled", String(empty));
+      });
+
+      const threshold = STORE_SETTINGS.freeShippingThreshold;
+      $("#shipping-fill").style.width = `${Math.min(100, Math.round((subtotal / threshold) * 100))}%`;
+      $("#shipping-text").textContent = subtotal >= threshold
+        ? "You unlocked complimentary botanical shipping!"
+        : `Add ${money(threshold - subtotal)} more for complimentary shipping`;
+
+      $("#items").innerHTML = cart.length
+        ? cart.map((item, idx) => `
+          <div class="drawer-row">
+            <img src="${NuraUtils.escapeHTML(item.img)}" alt="${NuraUtils.escapeHTML(item.title)}">
+            <div>
+              <div class="drawer-row__title">${NuraUtils.escapeHTML(item.title)}</div>
+              <div class="drawer-row__meta">${NuraUtils.escapeHTML(item.variant)} · ${money(item.price)}</div>
+              <div class="drawer-qty">
+                <button type="button" data-cqty="${idx}" data-delta="-1" aria-label="Decrease">−</button>
+                <span>${item.qty}</span>
+                <button type="button" data-cqty="${idx}" data-delta="1" aria-label="Increase">+</button>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:14px;font-weight:500;">${money(item.price * item.qty)}</div>
+              <button type="button" class="drawer-remove" data-crm="${idx}">Remove</button>
+            </div>
+          </div>
+        `).join("")
+        : `<p style="color:var(--mute);padding:24px 0;text-align:center;">Your organic care bag is currently empty.</p>`;
+
+      const cartWrap = $("#cart-page-container");
+      if (cartWrap) {
+        cartWrap.innerHTML = `
+          <span class="eyebrow">${NuraUtils.escapeHTML(STORE_SETTINGS.storeName)}</span>
+          <h1 class="section-title" style="margin-bottom:28px;">Your Bag</h1>
+          ${cart.length === 0 ? `
+            <div style="background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:48px 24px;text-align:center;">
+              <p style="color:var(--mute);margin-bottom:22px;">Your organic care bag is currently empty.</p>
+              <a class="btn-pill" href="#collection" data-route="collection">Explore Skincare</a>
+            </div>
+          ` : `
+            ${cart.map((item, idx) => `
+              <div class="cart-table-row">
+                <img class="cart-thumb" src="${NuraUtils.escapeHTML(item.img)}" alt="${NuraUtils.escapeHTML(item.title)}">
+                <div>
+                  <div style="font-family:var(--serif);font-size:17px;">${NuraUtils.escapeHTML(item.title)}</div>
+                  <div style="font-size:13px;color:var(--mute);">${NuraUtils.escapeHTML(item.variant)}</div>
+                  <div style="font-size:14px;color:var(--olive);margin-top:4px;">${money(item.price)}</div>
+                </div>
+                <div class="qty-stepper">
+                  <button type="button" data-cqty="${idx}" data-delta="-1">−</button>
+                  <span>${item.qty}</span>
+                  <button type="button" data-cqty="${idx}" data-delta="1">+</button>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-weight:600;margin-bottom:6px;">${money(item.price * item.qty)}</div>
+                  <button type="button" class="drawer-remove" data-crm="${idx}">Remove</button>
+                </div>
+              </div>
+            `).join("")}
+            <div style="display:flex;justify-content:flex-end;margin-top:28px;">
+              <div style="min-width:280px;text-align:right;">
+                <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:600;margin-bottom:16px;">
+                  <span>Subtotal</span><span>${money(subtotal)}</span>
+                </div>
+                <button type="button" class="btn-pill" id="cart-page-wa-checkout" data-open-wa-checkout>Order on WhatsApp</button>
+              </div>
+            </div>
+          `}
+        `;
+      }
+
+      if (e.detail && e.detail.source === "add") {
+        NuraEvents.emit("toast:show", { message: "Added to your organic care bag." });
+        NuraEvents.emit("dialog:open", { dialogId: "cart" });
+      }
+    });
+
+    function navigate(route, productId = null) {
+      $$(".page-view").forEach((v) => v.classList.remove("active"));
+      ($(`#view-${route}`) || $("#view-home")).classList.add("active");
+      $$("[data-route]").forEach((a) => a.classList.toggle("active", a.dataset.route === route));
+      $("#secondary-cat-bar").classList.toggle("is-visible", route === "collection");
+
+      if (route === "collection") renderCollection(false);
+      if (route === "product" && productId) renderProduct(productId);
+      if (route === "cart") NuraEvents.emit("cart:update", { source: "view" });
+
+      closeAllDialogs();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      observeReveals();
+    }
+
+    // Delegated Click Events
+    document.addEventListener("click", (e) => {
+      const routeLink = e.target.closest("[data-route]");
+      if (routeLink) { e.preventDefault(); navigate(routeLink.dataset.route); return; }
+
+      const prodLink = e.target.closest("[data-product]");
+      if (prodLink) { e.preventDefault(); navigate("product", prodLink.dataset.product); return; }
+
+      const secCat = e.target.closest("[data-sec-cat]");
+      if (secCat) {
+        const c = secCat.dataset.secCat;
+        filterState.categories = c === "All" ? new Set() : new Set([c]);
+        renderCollection(true);
+        return;
+      }
+
+      const viewBtn = e.target.closest(".view-btn[data-view]");
+      if (viewBtn) { applyViewLayout(viewBtn.dataset.view, true); return; }
+
+      const qvBtn = e.target.closest("[data-quick-view]");
+      if (qvBtn) { e.preventDefault(); openQuickView(qvBtn.dataset.quickView, qvBtn); return; }
+
+      const cardQtyBtn = e.target.closest("[data-card-qty]");
+      if (cardQtyBtn) {
+        const wrap = cardQtyBtn.closest(".card-qty-wrap");
+        const valEl = $("[data-card-qty-val]", wrap);
+        if (valEl) valEl.textContent = String(Math.max(1, Number(valEl.textContent) + Number(cardQtyBtn.dataset.cardQty)));
+        return;
+      }
+
+      const cmpBtn = e.target.closest("[data-compare-toggle]");
+      if (cmpBtn) {
+        const id = Number(cmpBtn.dataset.compareToggle);
+        const p = PRODUCTS.find((x) => x.id === id);
+        if (!p) return;
+        const idx = compareIds.indexOf(id);
+        if (idx >= 0) {
+          compareIds.splice(idx, 1);
+          NuraEvents.emit("toast:show", { message: `Removed "${p.title}" from compare.` });
+        } else {
+          compareIds.push(id);
+          NuraEvents.emit("toast:show", { message: `Added "${p.title}" to compare (${compareIds.length}).` });
+        }
+        try { localStorage.setItem(COMPARE_KEY, JSON.stringify(compareIds)); } catch {}
+        $$(`[data-compare-toggle="${id}"]`).forEach((b) => {
+          const on = idx < 0;
+          b.classList.toggle("is-compared", on);
+          b.setAttribute("aria-pressed", String(on));
+        });
+        return;
+      }
+
+      const wishBtn = e.target.closest("[data-wishlist-toggle]");
+      if (wishBtn) {
+        const id = Number(wishBtn.dataset.wishlistToggle);
+        const p = PRODUCTS.find((x) => x.id === id);
+        if (!p) return;
+        const idx = wishlist.findIndex((w) => w.id === id);
+        if (idx >= 0) {
+          wishlist.splice(idx, 1);
+          NuraEvents.emit("toast:show", { message: `Removed "${p.title}" from wishlist.` });
+        } else {
+          wishlist.push({ id: p.id, title: p.title, price: p.price, img: p.img });
+          NuraEvents.emit("toast:show", { message: `Saved "${p.title}" to wishlist.` });
+        }
+        NuraEvents.emit("wishlist:update");
+        return;
+      }
+
+      const addBtn = e.target.closest("[data-add]");
+      if (addBtn) {
+        const p = PRODUCTS.find((x) => x.id === Number(addBtn.dataset.add));
+        if (!p || !p.inStock) return;
+        const usePdp = addBtn.dataset.usePdp === "true";
+        let qty = 1;
+        if (usePdp) qty = Number($("#pdp-qty").textContent || 1);
+        else if (addBtn.hasAttribute("data-card-add")) {
+          const valEl = $("[data-card-qty-val]", addBtn.closest(".card-qty-wrap"));
+          qty = valEl ? Number(valEl.textContent || 1) : 1;
+        }
+        const variantObj = usePdp && $("#pdp-variant") ? p.variants[Number($("#pdp-variant").value)] : p.variants[0];
+        addToCart(p, variantObj, qty);
+        return;
+      }
+
+      const thumbBtn = e.target.closest("[data-thumb]");
+      if (thumbBtn) {
+        $("#pdp-main-img").src = thumbBtn.dataset.thumb;
+        $$(".pdp-thumb").forEach((t) => t.classList.remove("active"));
+        thumbBtn.classList.add("active");
+        return;
+      }
+
+      if (e.target.id === "pdp-minus") { const el = $("#pdp-qty"); el.textContent = Math.max(1, Number(el.textContent) - 1); return; }
+      if (e.target.id === "pdp-plus") { const el = $("#pdp-qty"); el.textContent = Number(el.textContent) + 1; return; }
+
+      const cqty = e.target.closest("[data-cqty]");
+      if (cqty) {
+        const idx = Number(cqty.dataset.cqty);
+        cart[idx].qty += Number(cqty.dataset.delta);
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+        NuraEvents.emit("cart:update", { source: "change" });
+        return;
+      }
+
+      const crm = e.target.closest("[data-crm]");
+      if (crm) { cart.splice(Number(crm.dataset.crm), 1); NuraEvents.emit("cart:update", { source: "remove" }); return; }
+
+      const openWaBtn = e.target.closest("[data-open-wa-checkout]");
+      if (openWaBtn) {
+        if (!cart.length) return;
+        openWaCheckoutModal(openWaBtn);
+        return;
+      }
+
+      // Mobile tap to reveal card action bar
+      if (window.matchMedia("(hover: none)").matches) {
+        const card = e.target.closest(".product-card");
+        $$(".product-card.is-tapped").forEach((c) => { if (c !== card) c.classList.remove("is-tapped"); });
+        if (card && !e.target.closest("button, a")) card.classList.toggle("is-tapped");
+      }
+    });
+
+    // Filter Drawer Events
+    $("#filter-drawer").addEventListener("change", (e) => {
+      if (e.target.dataset.filterCat) {
+        const c = e.target.dataset.filterCat;
+        if (e.target.checked) filterState.categories.add(c);
+        else filterState.categories.delete(c);
+        renderCollection(true);
+      } else if (e.target.dataset.filterAvail) {
+        const a = e.target.dataset.filterAvail;
+        if (e.target.checked) filterState.availability.add(a);
+        else filterState.availability.delete(a);
+        renderCollection(true);
+      }
+    });
+
+    function handlePriceChange(source) {
+      let low = Number(source === "num" ? $("#filter-input-min").value : $("#filter-range-min").value);
+      let high = Number(source === "num" ? $("#filter-input-max").value : $("#filter-range-max").value);
+      low = Math.max(0, Math.min(PRICE_CAP, low));
+      high = Math.max(0, Math.min(PRICE_CAP, high));
+      if (low > high) [low, high] = [high, low];
+      filterState.minPrice = low;
+      filterState.maxPrice = high;
+      syncPriceUI();
+      renderCollection(true);
+    }
+    $("#filter-range-min").addEventListener("input", () => handlePriceChange("range"));
+    $("#filter-range-max").addEventListener("input", () => handlePriceChange("range"));
+    $("#filter-input-min").addEventListener("input", NuraUtils.debounce(() => handlePriceChange("num"), 200));
+    $("#filter-input-max").addEventListener("input", NuraUtils.debounce(() => handlePriceChange("num"), 200));
+
+    $("#filter-clear-all").addEventListener("click", () => {
+      filterState = { categories: new Set(), availability: new Set(), minPrice: 0, maxPrice: PRICE_CAP };
+      renderCollection(true);
+    });
+
+    $("#collection-sort").value = activeSort;
+    $("#collection-sort").addEventListener("change", (e) => {
+      activeSort = e.target.value;
+      try { localStorage.setItem(SORT_KEY, activeSort); } catch {}
+      renderCollection(true);
+    });
+
+    // Populate Store Email & WhatsApp Links from single STORE_SETTINGS object
+    (function hydrateStoreSettings() {
+      const waNum = String(STORE_SETTINGS.whatsappNumber || "").replace(/\D/g, "");
+      const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(STORE_SETTINGS.defaultGreeting)}`;
+      $$("[data-store-email]").forEach((el) => {
+        el.textContent = STORE_SETTINGS.storeEmail;
+        if (el.tagName === "A") el.href = `mailto:${STORE_SETTINGS.storeEmail}`;
+      });
+      $$("[data-store-whatsapp]").forEach((el) => {
+        el.textContent = `+${waNum}`;
+      });
+      $$("[data-wa-chat]").forEach((el) => {
+        el.href = waUrl;
+      });
+    })();
+
+    // Checkout to WhatsApp
+    function generateOrderRef() {
+      const d = new Date();
+      const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+      const rand = String(Math.floor(1000 + Math.random() * 9000));
+      return `NN-${ymd}-${rand}`;
+    }
+
+    function openWaCheckoutModal(trigger) {
+      if (!cart.length) return;
+      $("#wa-order-confirmation").hidden = true;
+      $("#wa-checkout-form").hidden = false;
+      $$("#wa-checkout-form .field-error").forEach((el) => { el.textContent = ""; });
+
+      const subtotal = cart.reduce((a, i) => a + i.price * i.qty, 0);
+      const count = cart.reduce((a, i) => a + i.qty, 0);
+      const shipping = subtotal >= STORE_SETTINGS.freeShippingThreshold ? 0 : STORE_SETTINGS.shippingFlatRate;
+      const total = subtotal + shipping;
+      $("#wa-checkout-summary").innerHTML = `
+        <div><span>Items (${count})</span><span>${money(subtotal)}</span></div>
+        <div><span>Shipping</span><span>${shipping === 0 ? "Free" : money(shipping)}</span></div>
+        <div class="wa-summary-total"><span>Total</span><span>${money(total)}</span></div>
+      `;
+      NuraEvents.emit("dialog:open", { dialogId: "wa-checkout", opener: trigger });
+    }
+
+    $("#wa-checkout-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!cart.length) return;
+
+      const name = $("#wa-name").value.trim();
+      const phone = $("#wa-phone").value.trim();
+      const city = $("#wa-city").value.trim();
+      const address = $("#wa-address").value.trim();
+      const notes = $("#wa-notes").value.trim();
+
+      let valid = true;
+      const setErr = (id, msg) => {
+        const el = $(`#${id}`);
+        if (el) el.textContent = msg;
+        if (msg) valid = false;
+      };
+      setErr("err-wa-name", name.length < 2 ? "Please enter your full name." : "");
+      setErr("err-wa-phone", phone.replace(/\D/g, "").length < 7 ? "Please enter a valid phone number." : "");
+      setErr("err-wa-city", city.length < 2 ? "Please enter your city." : "");
+      setErr("err-wa-address", address.length < 5 ? "Please enter your full delivery address." : "");
+      if (!valid) return;
+
+      const orderRef = generateOrderRef();
+      const subtotal = cart.reduce((a, i) => a + i.price * i.qty, 0);
+      const shipping = subtotal >= STORE_SETTINGS.freeShippingThreshold ? 0 : STORE_SETTINGS.shippingFlatRate;
+      const total = subtotal + shipping;
+      const itemLines = cart.map((i) => `- ${i.title} (${i.variant}) x ${i.qty} - ${money(i.price * i.qty)}`);
+
+      const msg = [
+        `New order from ${STORE_SETTINGS.storeName}`,
+        `Order Ref: ${orderRef}`,
+        `Date: ${new Date().toLocaleString()}`,
+        "",
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `City: ${city}`,
+        `Address: ${address}`,
+        `Notes: ${notes || "None"}`,
+        "",
+        "Items:",
+        ...itemLines,
+        "",
+        `Subtotal: ${money(subtotal)}`,
+        `Shipping: ${shipping === 0 ? "Free" : money(shipping)}`,
+        `Total: ${money(total)}`
+      ].join("\n");
+
+      const waNum = String(STORE_SETTINGS.whatsappNumber || "").replace(/\D/g, "");
+      window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+
+      cart = [];
+      NuraEvents.emit("cart:update", { source: "clear" });
+      e.target.reset();
+      e.target.hidden = true;
+      $("#wa-order-ref-note").textContent = `Order Reference: ${orderRef}. Your bag has been cleared.`;
+      $("#wa-order-confirmation").hidden = false;
+      NuraEvents.emit("toast:show", { message: "Thank you, your order was sent." });
+    });
+
+    // Contact Form Validation + WhatsApp + Web3Forms Email with mailto fallback
+    function validateContactFields() {
+      const name = $("#c-name").value.trim();
+      const phone = $("#c-phone").value.trim();
+      const email = $("#c-email").value.trim();
+      const subject = $("#c-subject").value.trim();
+      const message = $("#c-msg").value.trim();
+
+      let valid = true;
+      const setErr = (id, msg) => {
+        const el = $(`#${id}`);
+        if (el) el.textContent = msg;
+        if (msg) valid = false;
+      };
+      setErr("err-c-name", name.length < 2 ? "Please enter your name." : "");
+      setErr("err-c-phone", phone.replace(/\D/g, "").length < 7 ? "Please enter a valid phone number." : "");
+      setErr("err-c-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "Please enter a valid email address." : "");
+      setErr("err-c-subject", subject.length < 2 ? "Please enter a subject." : "");
+      setErr("err-c-msg", message.length < 5 ? "Please enter your message." : "");
+
+      return valid ? { name, phone, email, subject, message } : null;
+    }
+
+    $("#c-send-wa").addEventListener("click", () => {
+      const data = validateContactFields();
+      if (!data) return;
+      const msg = [
+        `New inquiry from ${STORE_SETTINGS.storeName}`,
+        `Name: ${data.name}`,
+        `Phone: ${data.phone}`,
+        `Email: ${data.email}`,
+        `Subject: ${data.subject}`,
+        `Message: ${data.message}`
+      ].join("\n");
+      const waNum = String(STORE_SETTINGS.whatsappNumber || "").replace(/\D/g, "");
+      window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      NuraEvents.emit("toast:show", { message: "Opening WhatsApp chat with your message." });
+    });
+
+    $("#contact-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const successBox = $("#contact-success");
+      const errorBox = $("#contact-error");
+      successBox.classList.remove("show");
+      errorBox.classList.remove("show");
+
+      if ($("#c-botcheck").checked) return; // Honeypot spam check
+      const data = validateContactFields();
+      if (!data) return;
+
+      const emailBtn = $("#c-send-email");
+      const prevText = emailBtn.textContent;
+      emailBtn.disabled = true;
+      emailBtn.textContent = "Sending...";
+
+      const mailtoHref = `mailto:${encodeURIComponent(STORE_SETTINGS.storeEmail)}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(`Name: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\n\n${data.message}`)}`;
+
+      try {
+        if (!STORE_SETTINGS.web3formsAccessKey || STORE_SETTINGS.web3formsAccessKey.includes("YOUR_WEB3FORMS_ACCESS_KEY")) {
+          throw new Error("Web3Forms access key is not configured yet.");
+        }
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: STORE_SETTINGS.web3formsAccessKey,
+            subject: `[${STORE_SETTINGS.storeName}] ${data.subject}`,
+            from_name: data.name,
+            name: data.name,
+            email: data.email,
+            phone: data.phone,
+            message: data.message,
+            botcheck: false
+          })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) {
+          throw new Error(json.message || "Email service returned an error.");
+        }
+        successBox.textContent = "Thank you for reaching out to Nura Nest Organics. Your email has been sent!";
+        successBox.classList.add("show");
+        e.target.reset();
+      } catch (err) {
+        errorBox.innerHTML = `Could not send email automatically (${NuraUtils.escapeHTML(err.message)}). <a href="${mailtoHref}" style="text-decoration:underline;font-weight:600;">Click here to send via your email app</a> or use Send on WhatsApp.`;
+        errorBox.classList.add("show");
+      } finally {
+        emailBtn.disabled = false;
+        emailBtn.textContent = prevText;
+      }
+    });
+    $("#newsletter-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      NuraEvents.emit("toast:show", { message: "Welcome to Nura Nest Organics! You are subscribed." });
+      e.target.reset();
+    });
+
+    // Dialog Triggers & Closers
+    $("#mobile-menu-open").onclick = (e) => NuraEvents.emit("dialog:open", { dialogId: "mobile-nav", opener: e.currentTarget });
+    $("#open").onclick = (e) => NuraEvents.emit("dialog:open", { dialogId: "cart", opener: e.currentTarget });
+    $("#wishlist-open").onclick = (e) => NuraEvents.emit("dialog:open", { dialogId: "wishlist", opener: e.currentTarget });
+    $("#filter-open").onclick = (e) => NuraEvents.emit("dialog:open", { dialogId: "filter", opener: e.currentTarget });
+    $("#search-open").onclick = (e) => NuraEvents.emit("dialog:open", { dialogId: "search", opener: e.currentTarget });
+
+    [
+      "#mobile-menu-close", "#mobile-nav-backdrop",
+      "#close", "#veil",
+      "#wishlist-close", "#wishlist-veil",
+      "#filter-close", "#filter-veil", "#filter-apply-close",
+      "#search-close", "#search-veil",
+      "#qv-close", "#qv-veil",
+      "#wa-checkout-close", "#wa-checkout-veil"
+    ].forEach((s) => { if ($(s)) $(s).onclick = closeAllDialogs; });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAllDialogs(); });
+
+    function handleHashRoute() {
+      const h = (window.location.hash || "#home").replace(/^#/, "");
+      if (h.startsWith("product-")) {
+        const pid = Number(h.replace("product-", ""));
+        if (pid) { navigate("product", pid); return; }
+      }
+      if (["home", "collection", "cart", "about", "contact"].includes(h)) navigate(h);
+    }
+    window.addEventListener("hashchange", handleHashRoute);
+
+    initSearchDrawer();
+    renderHome();
+    renderCollection(false);
+    handleHashRoute();
+    NuraEvents.emit("cart:update", { source: "init" });
+    NuraEvents.emit("wishlist:update");
+    observeReveals();
+  </script>
+</body>
+
+</html>

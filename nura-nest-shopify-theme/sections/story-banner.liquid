@@ -1,0 +1,87 @@
+<section class="wrap">
+  <div class="story-split">
+    <div class="story-media reveal">
+      {% if section.settings.image %}
+        {{ section.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '450,700,900', alt: section.settings.heading }}
+      {% else %}
+        <img src="{{ '8.jpeg' | asset_url }}" alt="Nura Nest Organics velvet gift pouch and botanical soaps" loading="lazy">
+      {% endif %}
+    </div>
+    <div class="story-copy reveal">
+      <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.text }}</p>
+      <ul class="story-points">
+        <li>{{ section.settings.point_1 }}</li>
+        <li>{{ section.settings.point_2 }}</li>
+        <li>{{ section.settings.point_3 }}</li>
+      </ul>
+      <a class="btn-pill" href="{{ section.settings.link | default: '/pages/about' }}">{{ section.settings.button }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Story banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Rooted in Nature"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "From a mother's kitchen table to your daily glow."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Story text",
+      "default": "Nura Nest Organics began with a simple promise: craft bath essentials pure enough for a baby's first bath and effective enough for everyday radiance."
+    },
+    {
+      "type": "text",
+      "id": "point_1",
+      "label": "Bullet 1",
+      "default": "Ethically harvested olive, coconut & sweet almond oils"
+    },
+    {
+      "type": "text",
+      "id": "point_2",
+      "label": "Bullet 2",
+      "default": "Hand-poured in small batches & cured for 4 weeks"
+    },
+    {
+      "type": "text",
+      "id": "point_3",
+      "label": "Bullet 3",
+      "default": "Plastic-light, gift-ready velvet & kraft packaging"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button label",
+      "default": "Read Our Story"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Story banner"
+    }
+  ]
+}
+{% endschema %}
